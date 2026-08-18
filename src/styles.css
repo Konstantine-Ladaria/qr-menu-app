@@ -1,1 +1,720 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+/* =========================================
+   1. Define Variables (Default / Day Mode)
+   ========================================= */
+:root {
+  --logo-color: rgb(232, 177, 24);
+  --bg-body: rgb(224, 204, 147);
+  --bg-card: rgb(226, 197, 117);
+  --bg-header: linear-gradient(
+    180deg,
+    rgba(232, 177, 24, 1) 0%,
+    rgba(232, 177, 24, 1) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --card-content-bg: rgba(255, 255, 255, 0.8);
+
+  --text-main: #000000;
+  --text-secondary: #6c757d;
+  --text-price: #21da00;
+  --text-inverse: #ffffff;
+
+  --border-color: #dee2e6;
+  --divider-color: #e9ecef;
+
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-header: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --accent-color: #ff9800;
+  --overlay-opacity: 0.1;
+  --filter-invert: invert(10%);
+
+  --theme-transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   2. Dark Mode Overrides
+   ========================================= */
+[data-theme='dark'] {
+  --logo-color: rgb(232, 177, 24);
+  --bg-body: rgb(54, 41, 6);
+  --bg-card: #3b3b3b;
+  --bg-header: linear-gradient(
+    180deg,
+    rgba(232, 177, 24, 1) 0%,
+    rgba(232, 177, 24, 1) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --card-content-bg: rgba(0, 0, 0, 0.8);
+
+  --text-main: #ffffff;
+  --text-secondary: #b0b3b8;
+  --text-price: #21da00;
+  --text-inverse: #000000;
+
+  --border-color: #333333;
+  --divider-color: #2c2c2c;
+
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-header: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --accent-color: #ffb74d;
+  --overlay-opacity: 0.3;
+  --filter-invert: invert(90%);
+}
+
+/* ============================
+   THEME 1: BONANZA (Default)
+   ============================ */
+body.theme-demo-menu {
+  --theme-logo-url: url('/assets/logo/demo-logo.png');
+}
+
+/* ============================
+   THEME 2: SUSHI ROOM
+   ============================ */
+body.theme-sushi-room {
+  --theme-logo-url: url('/assets/logo/sushi-logo.png');
+}
+
+body.theme-khinkali-house {
+  --theme-logo-url: url('/assets/logo/khinkali-house-logo_2.png');
+}
+
+/* ============================
+   THEME 4: ASKILI
+   ============================ */
+body.theme-askili {
+  --theme-logo-url: url('/assets/logo/askili/askili-logo-2.png');
+}
+
+.brand-logo {
+  background-image: var(--theme-logo-url);
+}
+
+/* =========================================
+   3. Base Application Styles
+   ========================================= */
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  transition: var(--theme-transition);
+  margin: 0;
+  font-family: 'Google Sans', sans-serif;
+  padding-top: 90px;
+  min-height: 100vh;
+}
+
+.menu-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: var(--theme-transition);
+}
+
+.menu-card .card-title {
+  color: var(--text-main);
+}
+
+.menu-card .card-price {
+  color: var(--text-price);
+  font-weight: bold;
+}
+
+button,
+.btn-add,
+.cart-btn {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+button:hover {
+  cursor: pointer;
+  background-color: rgba(128, 128, 128, 0.1);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+input[type='text'] {
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+/* This rule was defined twice and has been merged. */
+.dish-card {
+  width: 98%;
+  max-width: 98%;
+  overflow: hidden;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.dish-card h3 {
+  font-size: 0.8rem;
+  margin: 5px 0;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dish-card p.description {
+  display: none;
+}
+
+.dish-card .price {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.classic-view .dish-card .price {
+  width: 20%;
+}
+
+@media (max-width: 768px) {
+  .btn-add {
+    width: 60%;
+
+    padding: 6px 12px;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    border-radius: 20px;
+
+    margin-top: 5px;
+  }
+}
+
+/* =========================================================
+   1. MODAL BACKDROP & ANIMATION
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  backdrop-filter: blur(4px);
+}
+
+/* =========================================================
+   2. MODAL CONTENT (The Card)
+   ========================================================= */
+.modal-content {
+  background-color: var(--bg-card);
+  width: 100%;
+  max-width: 400px;
+  max-height: 85vh;
+
+  display: flex;
+  flex-direction: column;
+
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+
+  border-radius: 24px;
+
+  animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* =========================================================
+   3. MODAL HEADER
+   ========================================================= */
+.modal-header {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background-color: var(--bg-body);
+  flex-shrink: 0;
+}
+
+.modal-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+/* =========================================================
+   4. MODAL BODY
+   ========================================================= */
+.modal-body {
+  padding: 5px 20px 5px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-body h2 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.modal-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 2px;
+}
+.variant-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.variant-group h4 {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-main);
+  margin-bottom: 4px;
+  margin-top: 4px;
+}
+
+.variant-list {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  width: 98%;
+  margin-bottom: 8px;
+}
+
+.variant-row {
+  box-sizing: border-box;
+  padding: 6px 8px;
+  gap: 8px;
+
+  border-radius: 12px;
+  background-color: gray;
+  width: 50%;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.variant-row.active {
+  border-color: var(--logo-color);
+  background-color: var(--logo-color);
+  font-weight: 900;
+}
+.variant-row.active .v-name,
+.variant-row.active .v-price {
+  font-weight: 700;
+  color: #000;
+  font-size: 0.8rem;
+}
+
+.variant-list input[type='radio'] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  margin: 0;
+  width: 0;
+  height: 0;
+
+  opacity: 0;
+  position: absolute;
+}
+
+.v-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.v-name {
+  color: var(--text-main);
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+.v-price {
+  color: var(--text-main);
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+}
+
+input[type='radio'] {
+  accent-color: var(--logo-color);
+  transform: scale(1.2);
+}
+
+/* =========================================================
+   5. MODAL FOOTER
+   ========================================================= */
+
+.modal-footer {
+  padding-left: 20px;
+  padding-right: 20px;
+  height: 50px;
+  background-color: var(--divider-color);
+  border-top: 1px solid var(--divider-color);
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+  justify-content: space-evenly;
+}
+
+.modal-qty-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--logo-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 5px;
+  width: 120px;
+  height: 40px;
+}
+
+.qty-btn {
+  width: 40px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: black;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.qty-btn:hover {
+  background-color: rgba(0, 0, 0, 0.466);
+}
+
+.qty-val {
+  font-size: 1rem;
+  font-weight: 600;
+  color: black;
+}
+
+.btn-confirm-add {
+  flex: 1;
+  height: 50px;
+  background-color: var(--logo-color);
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(232, 177, 24, 0.3);
+}
+
+.btn-confirm-add:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   6. RESPONSIVE (DESKTOP CENTERED)
+   ========================================================= */
+@media (min-width: 768px) {
+  .modal-backdrop {
+    align-items: center;
+  }
+
+  .modal-content {
+    max-width: 480px;
+    height: auto;
+    max-height: 90vh;
+    border-radius: 24px;
+  }
+
+  .variant-row {
+    box-sizing: border-box;
+    padding: 12px 16px;
+    gap: 15px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   1. Base Container (Shared Styles)
+   ========================================= */
+.menu-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px;
+  box-sizing: border-box;
+  transition: filter 0.3s ease;
+}
+
+/* =========================================
+   2. Modifiers (State)
+   ========================================= */
+.menu-container.blurred-state {
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+/* =========================================
+   3. GRID-view Layout Logic
+   ========================================= */
+
+.menu-container.grid-view .dishes-grid > div {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+.menu-container.grid-view .price-add-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 50px;
+  width: 100%;
+}
+
+.menu-container.grid-view .classic-row-wrapper {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-around;
+  padding-bottom: 10px;
+}
+
+@media (max-width: 480px) {
+  .menu-container.grid-view .dishes-grid > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  h3.dish-name.grid-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: space-around;
+  }
+  .menu-container.grid-view .dishes-grid .price-add-order {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .menu-container.grid-view .leader-dots {
+    display: none;
+  }
+  .order-controls {
+    width: 50%;
+  }
+  .price {
+    width: 50%;
+  }
+  .menu-container.grid-view .dish-info {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 0px;
+    padding-right: 0px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+@media (min-width: 480px) {
+  .menu-container.grid-view .dishes-grid > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .menu-container.grid-view .leader-dots {
+    display: none;
+  }
+}
+
+/* =========================================
+   LIST-VIEW Layout Logic
+   ========================================= */
+.menu-container.list-view .dishes-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* The following rules contained invalid nested CSS (SCSS syntax) and have been corrected. */
+.menu-container.list-view .leader-dots {
+  display: none;
+}
+
+.menu-container.list-view app-dish-card {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 10%;
+  padding: 4px;
+}
+
+.menu-container.list-view app-dish-card .dish-card {
+  display: flex;
+  flex-direction: row;
+  height: 15vh;
+  width: 100%;
+}
+.menu-container.list-view app-dish-card .dish-image {
+  width: 20%;
+  height: 100%;
+}
+.menu-container.list-view app-dish-card .dish-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.menu-container.list-view app-dish-card .price-add-order {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 50%;
+}
+
+@media screen and (max-width: 768px) {
+  .menu-container.list-view app-dish-card .dish-image {
+    width: 28%;
+    height: 100%;
+  }
+  .menu-container.list-view app-dish-card .price-add-order {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 50%;
+  }
+}
+
+/* =========================================
+   5. CLASSIC-VIEW Layout Logic
+   ========================================= */
+
+/* =========================================
+   Classic Mode (List Style) Layout
+   ========================================= */
+
+.menu-container.classic-view .dish-card {
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  padding: 8px 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  width: 100%;
+}
+
+.menu-container.classic-view .dish-image {
+  display: none;
+}
+
+.menu-container.classic-view .leader-dots {
+  display: block;
+  opacity: 1;
+  flex: 1;
+  border-bottom: 2px dotted #999;
+  height: 14px;
+  margin: 0 8px;
+}
+
+.menu-container.classic-view .dish-info {
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-container.classic-view .classic-row-wrapper {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+}
+.menu-container.classic-view .dishes-grid {
+  display: flex;
+  flex-direction: row;
+}
+
+.menu-container.list-view .classic-row-wrapper {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  gap: 8px;
+}
+
+.menu-container.list-view .leader-dots {
+  display: block;
+  flex: 1;
+  border-bottom: 2px dotted #999;
+  height: 12px;
+  margin-bottom: 4px;
+  overflow: hidden;
+}
+
+.menu-container.list-view .classic-price-display {
+  white-space: nowrap;
+  flex-shrink: 0;
+}

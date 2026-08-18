@@ -1,0 +1,59 @@
+<div
+  class="overlay-backdrop"
+  *ngIf="orderService.isCartOpen()"
+  [@overlayAnimation]
+  (click)="close()"
+>
+  <div class="summary-modal" [@modalAnimation] (click)="stopPropagation($event)">
+    <div class="modal-header">
+      <img class="svg" src="/assets/png/restaurant-waiter-svgrepo-com.svg" alt="" />
+      <div class="total-row">
+        <span>{{ 'Total' | transloco }}:&nbsp;</span>
+        <span class="total-price"> {{ orderService.grandTotal() | number: '1.2-2' }} GEL </span>
+      </div>
+      <button class="close-btn" (click)="close()">✕</button>
+    </div>
+
+    <div *ngIf="orderService.order().length === 0" class="empty-state" @overlayAnimation>
+      <p>{{ 'Your cart is empty' | transloco }}</p>
+    </div>
+
+    <div class="summary-items">
+      <div
+        *ngFor="let item of orderService.order(); trackBy: trackByItem"
+        class="summary-row"
+        @removeItem
+      >
+        <div class="item-details">
+          <span class="name">
+            {{ item.name['en'] }}
+
+            <small *ngIf="item.selectedVariant" class="variant-name">
+              ({{ item.selectedVariant.name['en'] }})
+            </small>
+          </span>
+
+          <span class="unit-price">
+            {{ item.price | number: '1.2-2' }}
+            {{ item.currency }}
+          </span>
+        </div>
+
+        <div class="qty-controls">
+          <button class="qty-btn" (click)="decrease(item)">−</button>
+          <span class="qty-text">{{ item.quantity }}</span>
+          <button class="qty-btn" (click)="increase(item)">+</button>
+        </div>
+
+        <button class="delete-btn" (click)="remove(item)" title="Remove item">✕</button>
+
+        <span class="row-total">
+          {{ item.quantity * item.price | number: '1.2-2' }}
+        </span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="social-media-section"></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+.main-footer {
+  background-color: #343a40;
+  color: #f8f9fa;
+  padding: 2rem 1rem 1rem;
+  margin-top: auto;
+  border-top: 1px solid #495057;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #495057;
+}
+
+.footer-brand h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: #adb5bd;
+  margin-top: 0.25rem;
+}
+
+.footer-contact p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+
+.social-link {
+  color: inherit;
+  transition: color 0.2s;
+  margin-left: 10px;
+}
+.social-link:hover {
+  color: var(--accent-color);
+}
+
+.developer-credit {
+  text-align: center;
+  padding-top: 1rem;
+  font-size: 0.75rem;
+  color: #adb5bd;
+}
+
+.dev-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.dev-link:hover {
+  color: var(--accent-color);
+}
+
+/* =========================================
+   THEMING OVERRIDES
+   ========================================= */
+
+:host-context(body.theme-sushi-room) .main-footer {
+  background-color: #1a1a1a;
+  color: var(--text-main);
+  border-top-color: var(--border-color);
+}
+
+:host-context(body.theme-sushi-room) .footer-content {
+  border-bottom-color: var(--border-color);
+}
+
+:host-context(body.theme-sushi-room) .copyright,
+:host-context(body.theme-sushi-room) .developer-credit {
+  color: var(--text-secondary);
+}

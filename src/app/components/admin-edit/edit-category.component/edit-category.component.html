@@ -1,0 +1,25 @@
+<div class="edit-overlay" *ngIf="category">
+  <div class="edit-box">
+    <h3>Edit Category</h3>
+    
+    <div class="form-group">
+      <label>English Name</label>
+      <input [(ngModel)]="category.name['en']" placeholder="English Name" />
+    </div>
+
+    <div class="form-group">
+      <label>ქართული სახელი</label>
+      <input [(ngModel)]="category.name['ka']" placeholder="ქართული სახელი" />
+    </div>
+
+    <div class="form-group">
+      <label>Русское Название</label>
+      <input [(ngModel)]="category.name['ru']" placeholder="Русское Название" />
+    </div>
+
+    <div class="actions">
+      <button class="btn-cancel" (click)="closeCategoryModal()">Cancel</button>
+      <button class="btn-save" (click)="saveCategoryEdit()">Save</button>
+    </div>
+  </div>
+</div>

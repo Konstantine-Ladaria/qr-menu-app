@@ -1,0 +1,89 @@
+<div class="admin-container">
+  <div class="header">
+    <h1 style="color: #666">
+      Menu Manager: <span style="color: #666">{{ context.activeSlug() | titlecase }}</span>
+    </h1>
+    <div class="header-actions">
+      <button (click)="addNewCategory()" class="btn-add-cat">+ New Category</button>
+      <button (click)="logout()" class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <div class="items-list">
+    <div *ngFor="let category of context.categories(); let i = index" class="category-block">
+      <div class="category-header">
+        <div style="display: flex; align-items: center">
+          <div class="move-controls">
+            <button (click)="moveCategory(i, 'up')" [disabled]="i === 0">▲</button>
+            <button
+              (click)="moveCategory(i, 'down')"
+              [disabled]="i === context.categories().length - 1"
+            >
+              ▼
+            </button>
+          </div>
+
+          <h2>
+            <!-- Swapped to check 'en' first, then 'ka' -->
+            {{ category.name?.['en'] || category.name?.['ka'] || 'Category ' + (i + 1) }}
+          </h2>
+        </div>
+
+        <div class="cat-actions">
+          <button (click)="startEditCategory(category)" class="btn-edit">✏️</button>
+          <button (click)="addNewDish(category)" class="btn-add-item">+ Dish</button>
+          <button (click)="deleteCategory(category)" class="btn-del-cat">🗑️</button>
+        </div>
+      </div>
+
+      <div *ngFor="let item of category.items; let j = index" class="admin-row">
+        <div class="item-info">
+          <div class="move-controls-small">
+            <button (click)="moveDish(category, j, 'up')" [disabled]="j === 0">▲</button>
+            <button
+              (click)="moveDish(category, j, 'down')"
+              [disabled]="j === (category.items?.length || 0) - 1"
+            >
+              ▼
+            </button>
+          </div>
+
+          <span class="item-name">
+            <!-- Swapped to check 'en' first, then 'ka' -->
+            {{ item.name?.['en'] || item.name?.['ka'] || 'Item' }}
+          </span>
+          <span class="item-price">{{ item.price }} ₾</span>
+        </div>
+
+        <div class="item-actions">
+          <button (click)="startEdit(item)" class="btn-edit">✏️</button>
+          <button (click)="deleteDish(category, item)" class="btn-delete">❌</button>
+        </div>
+      </div>
+
+      <div
+        *ngIf="!category.items || category.items.length === 0"
+        style="padding: 10px; color: #888"
+      >
+        (No items)
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-edit-category
+  [category]="editingCategory"
+  (save)="saveCategoryEdit($event)"
+  (cancel)="closeCategoryModal()"
+>
+</app-edit-category>
+
+<app-edit-dish
+  *ngIf="editingItem"
+  [item]="editingItem"
+  (save)="saveEdit($event)"
+  (cancel)="closeModal()"
+>
+</app-edit-dish>
+
+<app-toast></app-toast>

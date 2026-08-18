@@ -1,0 +1,92 @@
+:host {
+  display: block;
+
+  background-color: var(--bg-body, #fff);
+  border-top: 1px solid var(--border-color);
+}
+
+.sidebar-nav {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 50px;
+}
+
+.scroll-container {
+  flex-grow: 1;
+  overflow-x: auto;
+  white-space: nowrap;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+ul {
+  display: flex;
+  margin: 0;
+  padding: 0 10px;
+  list-style: none;
+
+  gap: 20px;
+  height: 100%;
+  align-items: center;
+}
+
+li {
+  width: 140px;
+  min-width: 140px;
+  max-width: 140px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  text-align: center;
+
+  cursor: pointer;
+  color: var(--text-secondary, #888);
+  font-weight: 500;
+  padding: 0 5px;
+  position: relative;
+  user-select: none;
+  transition: color 0.2s;
+}
+
+li.active {
+  color: white;
+  font-weight: bold;
+}
+
+li.active::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  background-color: var(--accent-color, #ff9800);
+}
+
+.scroll-btn {
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0 10px;
+  height: 100%;
+  z-index: 2;
+
+  background-color: var(--bg-body, #fff);
+}
+
+.scroll-btn:hover {
+  color: var(--accent-color);
+  background-color: rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,217 @@
+/* =======================================================
+   LIST VIEW OVERRIDES
+   (Only applies when [class.list-view] is active)
+   ======================================================= */
+
+.menu-container.list-view .dishes-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+
+.menu-container.list-view .dish-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  min-height: 120px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.menu-container.list-view .dish-image {
+  width: 130px;
+  height: auto;
+  min-height: 120px;
+  flex-shrink: 0;
+  position: relative;
+  margin: 0;
+}
+
+.menu-container.list-view .dish-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.menu-container.list-view .dish-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.menu-container.list-view h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+}
+
+.menu-container.list-view .price-add-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+}
+
+.menu-container.list-view .price {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.menu-container.list-view .price .currency-span {
+  font-size: 0.6rem;
+  font-weight: 400;
+}
+
+@media (max-width: 480px) {
+  .menu-container.list-view .dish-image {
+    width: 100px;
+  }
+
+  .menu-container.list-view .dish-info {
+    padding: 8px 12px;
+  }
+
+  .menu-container.list-view h3 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+}
+
+/* =========================================
+   CLASSIC VIEW STYLES (Cleaned & Fixed)
+   ========================================= */
+
+.classic-view {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 10px;
+}
+
+.classic-view .dishes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.classic-view .dish-card {
+  background-color: transparent;
+  display: block;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.classic-view .dish-info {
+  background-color: transparent;
+  height: fit-content;
+  padding: 8px;
+}
+
+.classic-view .dish-image,
+.classic-view .dish-desc,
+.classic-view .price-add-order {
+  display: none;
+}
+
+.classic-row-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.classic-row-wrapper h3 {
+  flex-grow: 0;
+  flex-shrink: 0;
+  margin: 0;
+  max-width: 100%;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-main);
+  white-space: pre-wrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.classic-view .leader-dots {
+  display: block;
+  flex-grow: 1;
+  border-bottom: 2px dotted #aaa;
+  margin: 0 10px;
+  min-width: 20px;
+  position: relative;
+}
+
+.classic-price-display {
+  flex-grow: 0;
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.classic-price-display .currency-span {
+  font-size: 0.6rem;
+  font-weight: 400;
+}
+
+/* =========================================
+   DARK MODE OVERRIDES
+   ========================================= */
+:host-context(body.theme-sushi-room) .classic-view h3,
+:host-context(body.theme-sushi-room) .classic-price-display,
+:host-context(body.theme-sushi-room) .classic-view .price {
+  color: #eee;
+}
+
+:host-context(body.theme-sushi-room) .classic-view .leader-dots {
+  border-bottom-color: #555;
+}
+
+/* =========================================
+   MOBILE OVERRIDES (Classic View)
+   ========================================= */
+@media (max-width: 480px) {
+  .classic-view .classic-row-wrapper h3 {
+    white-space: normal;
+    max-width: 16ch;
+    border-bottom: #333 1px solid;
+  }
+
+  .classic-view .dishes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+  .classic-view .dish-info {
+    padding: 2px;
+  }
+
+  .menu-container.classic-view {
+    padding-top: 10px;
+    min-height: 101vh;
+    overflow-anchor: none;
+  }
+}
+
+/* =========================================
+   POTENTIAL ISSUES
+   ========================================= */
+/* This rule uses a high z-index, which can indicate a stacking context
+   problem that may need a more robust solution than forcing the z-index. */
+app-dish-card {
+  z-index: 999;
+}

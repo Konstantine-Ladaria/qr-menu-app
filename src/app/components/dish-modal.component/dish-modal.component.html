@@ -1,0 +1,59 @@
+<div class="modal-backdrop" (click)="onBackdropClick()">
+  
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <img [src]="item.photoUrl" class="modal-hero-img" alt="Dish Image">
+      <button class="modal-close-btn" (click)="close.emit()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <h2>{{ item.name[currentLang()] || item.name['en'] }}</h2>
+      <p class="modal-desc">
+        {{ item.description?.[currentLang()] || item.description?.['en'] }}
+      </p>
+
+      <div class="variant-group" *ngIf="item.variants?.length">
+        <div class="v-group-top">
+           <h4>{{ 'Choose Size' | transloco }}</h4>
+        </div>
+        
+        <div class="variant-list">
+          <div *ngFor="let v of item.variants" 
+               class="variant-row"
+               [class.active]="selectedVariant?.id === v.id"
+               (click)="selectedVariant = v">
+            
+            <div class="v-left">
+              <span class="v-name">{{ getVariantName(v) }}</span>
+              <input type="radio" 
+                     name="variantSelector" 
+                     [checked]="selectedVariant?.id === v.id"
+                     [value]="v">
+            </div>
+            <div class="v-price">
+                {{ v.price }} {{ item.currency }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="modal-qty-control">
+        <button class="qty-btn" (click)="decreaseQty()">−</button>
+        <span class="qty-val">{{ tempQty }}</span>
+        <button class="qty-btn" (click)="increaseQty()">+</button>
+      </div>
+
+      <button class="btn-confirm-add" (click)="onConfirm()">
+        <span>{{ 'Add' | transloco }}</span>
+        <span class="btn-separator">•</span>
+        <span class="btn-total">
+          {{ getTotalPrice() | number:'1.2-2' }} {{ item.currency }}
+        </span>
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="landing-container">
+  <h1>Select a Restaurant</h1>
+  <p class="subtitle">Multi-Tenant System Debugger</p>
+
+  <div class="grid">
+    <div *ngFor="let rest of restaurants" class="card" [style.border-left-color]="rest.color">
+      <div class="card-header">
+        <h2>{{ rest.name }}</h2>
+        <span class="badge" [class]="rest.status.toLowerCase()">{{ rest.status }}</span>
+      </div>
+
+      <div class="card-footer">
+        <a [routerLink]="['/', rest.slug]" class="link-text primary-link"> Visit Menu &rarr; </a>
+        <a [routerLink]="['/', rest.slug, 'admin']" class="link-text secondary-link">
+          Admin Dashboard ⚙️
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

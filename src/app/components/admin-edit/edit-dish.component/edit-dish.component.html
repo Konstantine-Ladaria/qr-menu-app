@@ -1,0 +1,151 @@
+<div class="edit-overlay" *ngIf="item">
+  <div class="edit-box">
+    <button class="close-x" (click)="onCancel()" aria-label="Close modal">×</button>
+    <h3>Edit Dish Details</h3>
+
+    <div class="form-group toggle-row">
+      <label class="switch">
+        <input type="checkbox" [(ngModel)]="item.isAvailable" />
+        <span class="slider round"></span>
+      </label>
+      <span class="toggle-label">
+        {{ item.isAvailable ? '✅ Available' : '⛔ Sold Out (Stop List)' }}
+      </span>
+    </div>
+
+    <div class="form-grid-3">
+      <div class="form-group">
+        <label for="nameKa">Name (KA)</label>
+        <input id="nameKa" [(ngModel)]="item.name['ka']" placeholder="ქართული" />
+      </div>
+      <div class="form-group">
+        <label for="nameEn">Name (EN)</label>
+        <input id="nameEn" [(ngModel)]="item.name['en']" placeholder="English" />
+      </div>
+      <div class="form-group">
+        <label for="nameRu">Name (RU)</label>
+        <input id="nameRu" [(ngModel)]="item.name['ru']" placeholder="Русское" />
+      </div>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label for="itemPrice">Base Price (GEL)</label>
+        <input id="itemPrice" type="number" [(ngModel)]="item.price" />
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h4>Photo / Image</h4>
+
+      <div class="photo-upload-container">
+        <div class="photo-preview" *ngIf="item.photoUrl">
+          <img [src]="item.photoUrl" alt="Dish Preview" />
+          <button
+            class="btn-icon remove-photo"
+            (click)="item.photoUrl = ''"
+            title="Remove Photo"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="upload-controls">
+          <label class="file-upload-btn" [class.disabled]="isUploading">
+            <input
+              type="file"
+              (change)="onFileSelected($event)"
+              accept="image/*"
+              [disabled]="isUploading"
+            />
+            <span *ngIf="!isUploading">📂 Upload from PC</span>
+            <span *ngIf="isUploading">⏳ Uploading...</span>
+          </label>
+
+          <span class="divider">OR</span>
+
+          <input
+            class="url-input"
+            [(ngModel)]="item.photoUrl"
+            placeholder="Paste https:// image link here..."
+            [disabled]="isUploading"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h4>Product Variants (Sizes/Options)</h4>
+
+      <div *ngFor="let variant of item.variants; let i = index" class="variant-row">
+        <div class="variant-inputs">
+          <div class="input-group">
+            <label>Name (KA)</label>
+            <input [(ngModel)]="variant.name['ka']" class="input-sm" />
+          </div>
+          <div class="input-group">
+            <label>Name (EN)</label>
+            <input [(ngModel)]="variant.name['en']" class="input-sm" />
+          </div>
+          <div class="input-group">
+            <label>Name (RU)</label>
+            <input [(ngModel)]="variant.name['ru']" class="input-sm" />
+          </div>
+          <div class="input-group price-group">
+            <label>Price</label>
+            <input type="number" [(ngModel)]="variant.price" class="input-sm" />
+          </div>
+        </div>
+        <button type="button" (click)="removeVariant(i)" class="btn-icon delete" title="Remove">
+          🗑️
+        </button>
+      </div>
+
+      <button type="button" (click)="addVariant()" class="btn-secondary small">
+        + Add Size/Option
+      </button>
+    </div>
+
+    <div class="form-section">
+      <h4>Descriptions</h4>
+
+      <div class="form-group">
+        <label for="descKa">Description (KA)</label>
+        <textarea id="descKa" [(ngModel)]="item.description!['ka']" rows="2"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="descEn">Description (EN)</label>
+        <textarea id="descEn" [(ngModel)]="item.description!['en']" rows="2"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="descRu">Description (RU)</label>
+        <textarea id="descRu" [(ngModel)]="item.description!['ru']" rows="2"></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <label>Common Tags</label>
+      <div class="tag-chips">
+        <button
+          type="button"
+          *ngFor="let tag of availableTags"
+          [class.active]="hasTag(tag.id)"
+          [style.border-color]="tag.color"
+          (click)="toggleTag(tag.id)"
+          class="chip-btn"
+        >
+          {{ tag.label }}
+        </button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button (click)="onCancel()" class="btn-cancel">Cancel</button>
+      <button (click)="onSave()" class="btn-save">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<app-toast></app-toast>

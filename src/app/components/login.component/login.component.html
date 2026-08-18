@@ -1,0 +1,36 @@
+<div class="login-wrapper">
+  <div class="login-box">
+    <h2>Admin Access</h2>
+
+    <div class="demo-hint">
+      Use:<br />
+      <code>admin</code> (or <code>demo@menu.com</code>)<br />
+      Password: <code>demo1234</code>
+    </div>
+
+    <div class="input-group">
+      <label>Username</label>
+      <input
+        type="text"
+        [(ngModel)]="username"
+        (keyup.enter)="onSubmit()"
+        placeholder="Enter username"
+      />
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input
+        type="password"
+        [(ngModel)]="password"
+        (keyup.enter)="onSubmit()"
+        placeholder="Enter password"
+      />
+    </div>
+
+    <!-- Shows only if there is an error -->
+    <p class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <button class="login-btn" (click)="onSubmit()">Login</button>
+  </div>
+</div>

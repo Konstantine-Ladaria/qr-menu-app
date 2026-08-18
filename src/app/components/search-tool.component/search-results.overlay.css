@@ -1,0 +1,208 @@
+/* =========================================
+   1. RESULT ITEM LAYOUT
+   ========================================= */
+.result-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--divider-color);
+  transition: opacity 0.2s;
+}
+
+/* =========================================
+   2. PHOTO STYLES
+   ========================================= */
+.item-photo-wrapper {
+  flex-shrink: 0; 
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--divider-color); /* Placeholder color */
+  position: relative; /* Anchor for sold-out overlay */
+}
+
+.item-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.95; /* Soften white backgrounds in dark mode */
+}
+
+/* =========================================
+   3. TEXT DETAILS
+   ========================================= */
+.item-details {
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline; /* Aligns price with text nicely */
+  margin-bottom: 4px;
+}
+
+.item-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.item-price {
+  font-weight: bold;
+  color: var(--text-price); 
+  margin-left: 10px;
+  white-space: nowrap; /* Prevents price wrapping */
+}
+
+.item-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.3;
+  
+  /* Truncation (2 lines max) */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =========================================
+   4. ORDER CONTROLS
+   ========================================= */
+.search-order-controls {
+  flex-shrink: 0; 
+  margin-left: 5px;
+}
+
+/* --- Add Button --- */
+.btn-add-small {
+  background: var(--accent-color);
+  color: var(--text-inverse);
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.btn-add-small:active {
+  transform: scale(0.95);
+}
+
+/* --- Quantity Counter --- */
+.qty-counter-small {
+  display: flex;
+  align-items: center;
+  background: var(--divider-color);
+  border-radius: 20px;
+  padding: 2px;
+}
+
+.btn-qty-s {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-qty-s:active {
+  filter: brightness(0.9);
+}
+
+.qty-display-s {
+  min-width: 20px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin: 0 5px;
+  color: var(--text-main); /* FIXED: Was 'black', now adaptable */
+}
+
+/* =========================================
+   5. SOLD OUT STATE
+   ========================================= */
+.result-item.sold-out {
+  opacity: 0.7;
+  pointer-events: none; /* Disables interaction */
+}
+
+.result-item.sold-out .item-photo {
+  filter: grayscale(100%);
+  opacity: 0.6;
+}
+
+/* --- Badge Overlay --- */
+.sold-overlay-small {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px; 
+}
+
+.sold-overlay-small span {
+  font-size: 0.6rem;
+  background-color: #d32f2f;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* --- Icon Fallback --- */
+.unavailable-icon {
+  font-size: 1.2rem;
+  opacity: 0.5;
+  padding: 5px;
+}
+
+.item-photo-wrapper {
+  /* Ensure the wrapper has dimensions even if img is missing */
+  width: 60px;  /* Adjust to match your design */
+  height: 60px; /* Adjust to match your design */
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px; /* Optional: rounded corners */
+  background-color: #f5f5f5; /* Light grey background */
+}
+
+/* Ensure image fills the wrapper */
+.item-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The Fallback Style */
+.search-fallback-logo {
+  width: 100%;
+  height: 100%;
+  
+  /* MAGIC: Uses the global theme variable */
+  background-image: var(--theme-logo-url);
+  
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain; /* Shows full logo inside the box */
+  opacity: 0.6; 
+}

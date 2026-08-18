@@ -1,0 +1,32 @@
+<app-navigation></app-navigation>
+
+<div class="categories-grid" [class.list-view]="uiService.viewMode() === 'list'">
+
+  <div *ngFor="let category of menuItems(); trackBy: trackByCategory" 
+       [routerLink]="['/', context.activeSlug(), 'all-dishes']"
+       [fragment]="category.categoryId" 
+       class="category-card">
+
+    <div class="card-image-wrapper">
+      
+      <ng-container *ngIf="getCategoryImageUrl(category) as activeUrl; else fallbackLogo">
+        <img [src]="activeUrl | optimizeImage" 
+             [alt]="category.name[currentLang()] || category.name['en']" 
+             loading="lazy"
+             (error)="handleImageError(category)">
+      </ng-container>
+
+      <ng-template #fallbackLogo>
+        <div class="category-fallback-logo"></div>
+      </ng-template>
+
+    </div>
+
+    <div class="card-content">
+      <h2 [@textFade]="currentLang()">
+        {{ category.name[currentLang()] || category.name['en'] }}
+      </h2>
+    </div>
+
+  </div>
+</div>

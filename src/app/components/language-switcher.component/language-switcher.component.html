@@ -1,0 +1,20 @@
+<div class="dropdown-container">
+  
+  <button class="dropdown-trigger" (click)="toggleDropdown()">
+    <div class="current-selection">
+      <img [src]="selectedLanguage?.flag" class="flag-img" alt="current language">
+    </div>
+  </button>
+
+  <div class="dropdown-menu" *ngIf="isOpen" [@dropdownAnimation]>
+    <button 
+      *ngFor="let lang of availableLanguages"
+      class="dropdown-item"
+      [class.active]="lang.code === activeLang"
+      (click)="switchLanguage(lang.code)">
+      <span class="lang-shorthand">{{ lang.shorthand | uppercase }}</span>
+      <img [src]="lang.flag" class="flag-img" [alt]="lang.shorthand">
+      
+    </button>
+  </div>
+</div>

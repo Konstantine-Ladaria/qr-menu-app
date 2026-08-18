@@ -1,0 +1,36 @@
+.brand-logo {
+  width: 150px;
+  height: 60px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: background-image 0.3s ease;
+}
+
+/* ============================
+   THEME 1: BONANZA (Default)
+   ============================ */
+
+:host-context(body.theme-demo-menu) .brand-logo {
+  background-image: url('/assets/logo/demo-logo.png');
+}
+
+/* ============================
+   THEME 2: SUSHI ROOM
+   ============================ */
+:host-context(body.theme-sushi-room) .brand-logo {
+  background-image: url('/assets/logo/sushi-logo.png');
+}
+
+/* ============================
+   THEME 3: BURGER KING
+   ============================ */
+:host-context(body.theme-khinkali-house) .brand-logo {
+  background-image: url('/assets/logo/khinkali-house-logo_2.png');
+  width: 200px;
+}
+
+:host-context(body.theme-askili) .brand-logo {
+  background-image: url('/assets/logo/askili/askili-logo-2.png');
+  width: 200px;
+}

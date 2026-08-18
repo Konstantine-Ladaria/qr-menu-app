@@ -1,0 +1,306 @@
+{
+  "name": {
+    "en": "Fusion Kitchen Demo",
+    "ka": "ფიუჟენ კიჩენი",
+    "ru": "Фьюжн Китчен"
+  },
+  "description": {
+    "en": "A demo menu showcasing variants, tags, and multilingual support.",
+    "ka": "სადემონსტრაციო მენიუ ვარიაციებითა და ტეგებით.",
+    "ru": "Демо-меню с вариантами, тегами и поддержкой языков."
+  },
+  "keywords": {
+    "en": "demo, pizza, burger, salad",
+    "ka": "დემო, პიცა, ბურგერი, სალათი",
+    "ru": "демо, пицца, бургер, салат"
+  },
+  "restaurantPhone": 995555000000,
+  "restaurantEmail": "demo@example.com",
+  "restaurantWebsite": "https://example.com",
+  "facebookUrl": "https://facebook.com",
+  "instagramUrl": "https://instagram.com",
+  "brandLogoUrl": "assets/logo/demo-logo.png",
+  "themeColor": "#E91E63",
+  "addressDev": {
+    "en": "10 Demo Street, Tech City",
+    "ka": "დემოს ქუჩა 10",
+    "ru": "Ул. Демо 10"
+  },
+  "menu": [
+    {
+      "categoryId": "cat_starters",
+      "sortOrder": 1,
+      "name": {
+        "en": "Starters",
+        "ka": "სტარტერები",
+        "ru": "Закуски"
+      },
+      "items": [
+        {
+          "id": "item_caesar",
+          "sortOrder": 1,
+          "name": {
+            "en": "Caesar Salad",
+            "ka": "ცეზარი",
+            "ru": "Цезарь"
+          },
+          "description": {
+            "en": "Fresh lettuce, croutons, parmesan.",
+            "ka": "ახალი სალათის ფოთლები, ორცხობილა, პარმეზანი.",
+            "ru": "Свежий салат, сухарики, пармезан."
+          },
+          "price": 12,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["healthy", "light"],
+          "photoUrl": "assets/img/caesar.jpg"
+        },
+        {
+          "id": "item_wings",
+          "sortOrder": 2,
+          "name": {
+            "en": "Spicy Wings",
+            "ka": "ცხარე ფრთები",
+            "ru": "Острые Крылышки"
+          },
+          "price": 15,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["spicy", "chef-special"],
+          "photoUrl": "assets/img/wings.jpg"
+        }
+      ]
+    },
+    {
+      "categoryId": "cat_mains",
+      "sortOrder": 2,
+      "name": {
+        "en": "Main Courses",
+        "ka": "მთავარი კერძები",
+        "ru": "Основные Блюда"
+      },
+      "items": [
+        {
+          "id": "item_pizza_pep",
+          "sortOrder": 1,
+          "name": {
+            "en": "Pepperoni Pizza",
+            "ka": "პეპერონი",
+            "ru": "Пепперони"
+          },
+          "description": {
+            "en": "Classic pepperoni with mozzarella.",
+            "ka": "კლასიკური პეპერონი მოცარელათი.",
+            "ru": "Классическая пепперони с моцареллой."
+          },
+          "price": 20, 
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["popular"],
+          "photoUrl": "assets/img/pizza.jpg",
+          "variants": [
+            {
+              "id": "v_small",
+              "name": { "en": "Standard (30cm)", "ka": "სტანდარტული (30სმ)", "ru": "Стандарт (30см)" },
+              "price": 20
+            },
+            {
+              "id": "v_large",
+              "name": { "en": "Large (40cm)", "ka": "დიდი (40სმ)", "ru": "Большая (40см)" },
+              "price": 28
+            }
+          ]
+        },
+        {
+          "id": "item_vegan_burger",
+          "sortOrder": 2,
+          "name": {
+            "en": "Vegan Burger",
+            "ka": "ვეგანური ბურგერი",
+            "ru": "Веганский Бургер"
+          },
+          "price": 18,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["vegan", "fasting"],
+          "photoUrl": "assets/img/burger-vegan.jpg"
+        },
+        {
+          "id": "item_steak",
+          "sortOrder": 3,
+          "name": {
+            "en": "Premium Steak",
+            "ka": "პრემიუმ სტეიკი",
+            "ru": "Премиум Стейк"
+          },
+          "price": 55,
+          "currency": "GEL",
+          "isAvailable": false,
+          "tags": ["meat"],
+          "photoUrl": "assets/img/steak.jpg"
+        }
+      ]
+    },
+    {
+      "categoryId": "cat_traditional",
+      "sortOrder": 8,
+      "name": {
+        "en": "Traditional Georgian",
+        "ka": "ტრადიციული",
+        "ru": "Традиционные"
+      },
+      "items": [
+        {
+          "id": "item_khinkali_mix",
+          "sortOrder": 1,
+          "name": {
+            "en": "Khinkali Platter",
+            "ka": "ხინკლის დაფა",
+            "ru": "Ассорти Хинкали"
+          },
+          "description": {
+            "en": "Minimum order 5 pieces.",
+            "ka": "მინიმალური შეკვეთა 5 ცალი.",
+            "ru": "Минимум 5 штук."
+          },
+          "price": 2.50,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["local", "meat"],
+          "photoUrl": "assets/img/khinkali.jpg",
+          "variants": [
+            {
+              "id": "v_kalakuri",
+              "name": { "en": "Kalakuri (Meat & Herbs)", "ka": "ქალაქური", "ru": "Калакури" },
+              "price": 2.50
+            },
+            {
+              "id": "v_cheese",
+              "name": { "en": "Cheese", "ka": "ყველით", "ru": "С сыром" },
+              "price": 2.00
+            },
+            {
+              "id": "v_mushroom",
+              "name": { "en": "Mushroom", "ka": "სოკოთი", "ru": "С грибами" },
+              "price": 2.00
+            }
+          ]
+        },
+        {
+          "id": "item_khachapuri",
+          "sortOrder": 2,
+          "name": {
+            "en": "Adjaruli Khachapuri",
+            "ka": "აჭარული ხაჭაპური",
+            "ru": "Аджарули"
+          },
+          "description": {
+            "en": "Cheese boat with egg and butter.",
+            "ka": "ნავი ყველის, კვერცხისა და კარაქის თანხლებით.",
+            "ru": "Сырная лодочка с яйцом и маслом."
+          },
+          "price": 18,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["vegetarian", "popular"],
+          "photoUrl": "assets/img/adjaruli.jpg"
+        }
+      ]
+    },
+    {
+      "categoryId": "cat_desserts",
+      "sortOrder": 9,
+      "name": {
+        "en": "Desserts",
+        "ka": "დესერტები",
+        "ru": "Десерты"
+      },
+      "items": [
+        {
+          "id": "item_lava_cake",
+          "sortOrder": 1,
+          "name": {
+            "en": "Chocolate Lava Cake",
+            "ka": "შოკოლადის ლავა",
+            "ru": "Шоколадный Фондан"
+          },
+          "description": {
+            "en": "Served with vanilla ice cream.",
+            "ka": "ვანილის ნაყინთან ერთად.",
+            "ru": "Подается с ванильным мороженым."
+          },
+          "price": 14,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["sweet"],
+          "photoUrl": "assets/img/lava-cake.jpg"
+        },
+        {
+          "id": "item_cheesecake",
+          "sortOrder": 2,
+          "name": {
+            "en": "Berry Cheesecake",
+            "ka": "კენკრის ჩიზქეიქი",
+            "ru": "Ягодный Чизкейк"
+          },
+          "price": 12,
+          "currency": "GEL",
+          "isAvailable": false,
+          "tags": ["sweet"],
+          "photoUrl": "assets/img/cheesecake.jpg"
+        }
+      ]
+    },
+    {
+      "categoryId": "cat_bar",
+      "sortOrder": 10,
+      "name": {
+        "en": "Bar & Drinks",
+        "ka": "ბარი",
+        "ru": "Бар"
+      },
+      "items": [
+        {
+          "id": "item_wine_saperavi",
+          "sortOrder": 1,
+          "name": {
+            "en": "Saperavi (Red Dry)",
+            "ka": "საფერავი",
+            "ru": "Саперави"
+          },
+          "price": 10,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["alcohol", "local"],
+          "photoUrl": "assets/img/wine-red.jpg",
+          "variants": [
+            {
+              "id": "v_glass",
+              "name": { "en": "Glass (150ml)", "ka": "ჭიქა", "ru": "Бокал" },
+              "price": 10
+            },
+            {
+              "id": "v_bottle",
+              "name": { "en": "Bottle (750ml)", "ka": "ბოთლი", "ru": "Бутылка" },
+              "price": 45
+            }
+          ]
+        },
+        {
+          "id": "item_lemonade",
+          "sortOrder": 2,
+          "name": {
+            "en": "Homemade Lemonade",
+            "ka": "ლიმონათი",
+            "ru": "Лимонад"
+          },
+          "price": 7,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["cold", "non-alcoholic"],
+          "photoUrl": "assets/img/lemonade.jpg"
+        }
+      ]
+    }
+  ]
+}

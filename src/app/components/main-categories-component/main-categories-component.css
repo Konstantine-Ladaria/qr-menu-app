@@ -1,0 +1,319 @@
+/* =========================================
+   1. GLOBAL CONTAINER
+   ========================================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-top: 60px;
+  min-height: 80vh;
+
+  background-color: var(--bg-body);
+  transition: var(--theme-transition);
+}
+
+/* =========================================
+   2. SEARCH RESULTS VIEW (Unchanged)
+   ========================================= */
+.search-results-container {
+  padding-top: 10px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.no-results {
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-header);
+}
+
+.search-category-section {
+  margin-bottom: 40px;
+}
+
+.search-cat-title {
+  font-size: 1.4rem;
+  color: var(--text-main);
+  border-bottom: 2px solid var(--divider-color);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  transition: var(--theme-transition);
+}
+
+.dishes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.dish-search-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+
+.dish-search-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-color: var(--accent-color);
+}
+
+.dish-thumb {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  transition: filter 0.3s;
+}
+
+[data-theme='dark'] .dish-thumb {
+  filter: brightness(0.9);
+}
+
+.dish-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dish-details h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.dish-price {
+  font-weight: bold;
+  color: var(--text-price);
+  font-size: 1rem;
+}
+
+/* =========================================
+   3. CATEGORIES GRID VIEW (Desktop)
+   ========================================= */
+.categories-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  padding: 0 10px 20px 10px;
+}
+
+.category-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  border-color: var(--accent-color);
+}
+
+.card-image-wrapper {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--divider-color);
+}
+
+.card-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.category-card:hover .card-image-wrapper img {
+  transform: scale(1.1);
+}
+
+.card-content {
+  padding: 20px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--divider-color);
+  transition: var(--theme-transition);
+}
+
+.card-content h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--text-main);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   4. MOBILE REDESIGN (The "Banner" Look)
+   ========================================= */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+    padding-top: 60px;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .category-card {
+    height: 120px;
+    border: none;
+    border-radius: 12px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  .card-image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .card-image-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 3;
+    background-color: transparent;
+    border-top: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card-content h2 {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+    font-weight: 400;
+  }
+
+  .dishes-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =======================================================
+   LIST VIEW OVERRIDES
+   (Applies when user selects 'List' in the menu)
+   ======================================================= */
+
+.categories-grid.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.categories-grid.list-view .category-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  height: 110px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.categories-grid.list-view .card-image-wrapper {
+  width: 140px;
+  height: 100%;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.categories-grid.list-view .card-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.categories-grid.list-view .card-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 24px;
+  text-align: left;
+}
+
+.categories-grid.list-view .card-content h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .categories-grid.list-view .category-card {
+    height: 90px;
+  }
+
+  .categories-grid.list-view .card-image-wrapper {
+    width: 100px;
+  }
+
+  .categories-grid.list-view .card-content {
+    padding: 0 16px;
+  }
+
+  .categories-grid.list-view .card-content h2 {
+    font-size: 1.1rem;
+  }
+}

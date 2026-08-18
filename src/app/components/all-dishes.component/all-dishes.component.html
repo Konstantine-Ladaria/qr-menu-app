@@ -1,0 +1,65 @@
+<app-navigation></app-navigation>
+
+<app-dish-modal
+  *ngIf="selectedItemForModal"
+  [item]="selectedItemForModal"
+  (close)="closeModal()"
+  (confirm)="handleModalConfirm($event)"
+>
+</app-dish-modal>
+
+<div
+  class="menu-container"
+  [class.blurred-state]="uiService.isSearchOpen()"
+  [class.grid-view]="uiService.viewMode() === 'grid'"
+  [class.list-view]="uiService.viewMode() === 'list'"
+  [class.classic-view]="uiService.viewMode() === 'classic'"
+>
+  @for (category of menuItems(); track category.categoryId) {
+    <div class="category-section">
+      <span [id]="category.categoryId" class="anchor-point"></span>
+
+      <div class="category-header" (click)="toggleCategory(category.categoryId)">
+        <h2 class="category-title" [@textFade]="currentLang()">
+          {{ category.name[currentLang()] || category.name['en'] }}
+        </h2>
+
+        <div class="arrow-icon" [class.collapsed]="isCollapsed(category.categoryId)">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      @defer (on viewport) {
+        <div class="dishes-grid" *ngIf="!isCollapsed(category.categoryId)" @expandCollapse>
+          <div [class]="uiService.viewMode()">
+            @for (item of category.items; track item.id) {
+              <div [id]="item.id" class="dish-card-anchor">
+                <app-dish-card
+                  [item]="item"
+                  [qty]="getItemQty(item)"
+                  (dishClick)="handleDishClick(item)"
+                  (add)="handleAddToOrder(item)"
+                  (remove)="removeFromOrder(item)"
+                >
+                </app-dish-card>
+              </div>
+            }
+          </div>
+        </div>
+      } @placeholder {
+        <div style="height: 50px; background: transparent"></div>
+      }
+    </div>
+  }
+</div>

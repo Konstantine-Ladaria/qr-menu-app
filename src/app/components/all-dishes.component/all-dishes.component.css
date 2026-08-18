@@ -1,0 +1,306 @@
+/* =========================================
+   1. GLOBAL & MENU CONTAINER
+   ========================================= */
+.menu-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 10px 20px;
+  transition:
+    filter 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.menu-container.blurred-state {
+  filter: blur(8px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* =========================================
+   2. CATEGORY & HEADERS
+   ========================================= */
+.category-section {
+  position: relative;
+  margin-bottom: 30px;
+  /* Provides offset for sticky headers when scrolling to an anchor */
+  scroll-margin-top: 200px;
+}
+
+.dish-card-anchor {
+  /* This anchor is likely on the dish card itself for direct linking */
+  scroll-margin-top: 100px;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  color: var(--text-main);
+  border-bottom: 3px solid var(--accent-color);
+  display: inline-block;
+  padding-bottom: 5px;
+  padding-left: 15px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  padding: 10px 0;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.category-header:active {
+  opacity: 0.7;
+}
+
+/* Title inside the collapsible header should have no margin */
+.category-header .category-title {
+  margin: 0;
+}
+
+.arrow-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--filter-invert);
+  transition: transform 0.3s ease;
+}
+
+.arrow-icon.collapsed {
+  transform: rotate(180deg);
+}
+
+:host-context(body.theme-sushi-room) .arrow-icon {
+  color: #fff;
+}
+
+/* =========================================
+   2. DISH CARD (Minimalist)
+   ========================================= */
+
+/* =========================================
+   3. CONTROLS (Price & Buttons)
+   ========================================= */
+.price-add-order {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.price {
+  color: var(--text-price);
+  font-weight: bold;
+  font-size: 0.4rem; /* Note: This is very small (e.g., ~6.4px) */
+}
+.currency-span {
+  font-size: 0.4rem; /* Note: This is very small */
+  font-weight: 300;
+}
+
+.order-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.btn-add {
+  background-color: var(--accent-color);
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.btn-add:hover {
+  filter: brightness(1.5);
+}
+
+.qty-counter {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 20px;
+  padding: 2px;
+  border: 1px solid var(--border-color);
+}
+
+.btn-qty {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: black;
+  transition: background 0.2s;
+}
+
+.btn-qty:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.qty-display {
+  min-width: 24px;
+  text-align: center;
+  font-weight: bold;
+  color: black;
+}
+
+/* =========================================
+   4. SOLD OUT STATE
+   ========================================= */
+.dish-card.sold-out {
+  pointer-events: none;
+}
+
+.dish-card.sold-out .dish-image img {
+  filter: grayscale(100%);
+  opacity: 0.6;
+}
+
+.sold-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.sold-overlay span {
+  background-color: #d32f2f;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dish-card.sold-out .price,
+.dish-card.sold-out .order-controls {
+  opacity: 0.4;
+}
+
+/* =========================================
+   5. SEARCH RESULTS VIEW
+   ========================================= */
+.menu-container-search {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 15px;
+}
+
+.dish-search-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--bg-card);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-header);
+}
+
+.search-card-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.search-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-card-info {
+  flex-grow: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   6. MOBILE OVERRIDES
+   ========================================= */
+@media (max-width: 768px) {
+  .menu-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .dish-card {
+    border-radius: 12px;
+    width: 98%;
+    padding-bottom: 4px;
+  }
+
+  .dish-image {
+    height: 140px;
+  }
+
+  .dish-info {
+    width: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 45%;
+    padding: 0;
+  }
+
+  .dish-info h3 {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+  }
+
+  .price-add-order {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-bottom: 8px;
+    width: 95%;
+  }
+
+  .order-controls {
+    width: 90%;
+  }
+
+  .btn-add {
+    width: 90%;
+    justify-content: center;
+    padding: 6px 0;
+    font-size: 0.85rem;
+  }
+
+  .qty-counter {
+    width: 90%;
+    justify-content: space-between;
+  }
+}

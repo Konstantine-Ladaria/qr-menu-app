@@ -1,0 +1,87 @@
+<nav class="navbar">
+  
+  <div class="nav-top">
+    
+    <div class="nav-menu-container">
+      
+      <button class="nav-link menu-trigger" (click)="toggleMenu()">
+        <img class="svg menu-grid" src="/assets/png/category-svgrepo-com.svg" alt="Menu">
+      </button>
+
+      <div class="menu-backdrop" *ngIf="isMenuOpen" (click)="closeMenu()"></div>
+
+      <div class="dropdown-menu" *ngIf="isMenuOpen" (click)="stopPropagation($event)" @menuAnimation>
+        
+        <div class="menu-section">
+          <span class="section-title">{{ 'Layout' | transloco }}</span>
+          
+          <div class="view-toggles">
+            <div class="view-toggles grid-list">
+            <button [class.active]="uiService.viewMode() === 'grid'" 
+                    (click)="selectViewMode('grid')">
+                <span class="icon">⊞</span> {{ 'Grid' | transloco }}
+            </button>
+            <button [class.active]="uiService.viewMode() === 'list'" 
+                    (click)="selectViewMode('list')">
+                <span class="icon">☰</span> {{ 'List' | transloco }}
+            </button>
+            </div>
+            <button [class.active]="uiService.viewMode() === 'classic'" 
+                    (click)="selectViewMode('classic')">
+                <span class="icon">
+                  <img class="icon classic-view" src="assets/png/classic-view.svg" alt="Classic View">
+                </span> {{ 'Classic' | transloco }}
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-section appearance">
+          <span class="section-title">{{ 'Appearance' | transloco }}:</span>
+          <div class="theme-wrapper">
+             <theme-switch-btn></theme-switch-btn>
+          </div>
+        </div>
+
+        <div class="menu-section categories-section">
+          
+          <a [routerLink]="['/', context.activeSlug()]" 
+             (click)="closeMenu()" 
+             class="section-title clickable-title">
+             {{ 'Categories' | transloco }}
+          </a>
+
+          <ul class="cat-list">
+            <li *ngFor="let cat of context.categories()">
+  <a href="javascript:void(0)" (click)="scrollToCategory(cat.categoryId, $event)">
+    {{ cat.name[currentLang()] || cat.name['en'] }}
+  </a>
+</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="logo-div">
+      <div class="brand-logo"></div>
+    </div>
+
+    <div class="nav-actions">
+      <app-search-tool></app-search-tool>
+      
+      <button class="cart-btn" (click)="openCart()">
+        <img class="svg" src="/assets/png/restaurant-waiter-svgrepo-com.svg">
+        <span class="badge" *ngIf="orderService.totalItemsCount() > 0">
+          {{ orderService.totalItemsCount() }}
+        </span>
+      </button>
+
+      <app-language-switcher></app-language-switcher>
+    </div>
+
+  </div>
+
+  <div class="sub-header" *ngIf="showCategoryBar()">
+    <app-category-sidebar></app-category-sidebar>
+  </div>
+
+</nav>

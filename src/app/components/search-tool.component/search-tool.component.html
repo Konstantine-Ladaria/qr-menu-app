@@ -1,0 +1,153 @@
+<div class="search-container">
+  <button *ngIf="!isActive" (click)="toggleSearch()" class="search-icon-btn">
+    <img class="svg" src="/assets/png/find-glass-magnifier-search-svgrepo-com.svg" alt="🔍" />
+  </button>
+
+  <div class="search-input-wrapper" [class.active]="isActive">
+    <input
+      #searchInput
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onTyping()"
+      placeholder="{{ 'search' | transloco }}"
+    />
+    <button (click)="clearSearch()" class="close-btn">✕</button>
+  </div>
+</div>
+
+<div class="search-results-overlay" *ngIf="searchTerm.length > 0">
+  <div class="results-header">
+    <span>{{ 'Search Results' | transloco }}</span>
+    <button (click)="clearSearch()" class="back-btn">← {{ 'Back' | transloco }}</button>
+  </div>
+
+  <div class="results-scroll-area" [@listAnimation]="filteredItems().length">
+    
+    <div *ngFor="let item of filteredItems()" 
+         class="result-item"
+         [class.sold-out]="!item.isAvailable">
+      
+      <div class="item-photo-wrapper">
+        <img
+          *ngIf="item.photoUrl && !brokenImages.has(item)"
+          [src]="item.photoUrl | optimizeImage"
+          alt="{{ item.name }}"
+          class="item-photo"
+          (error)="markAsBroken(item)"
+        />
+
+        <div class="search-fallback-logo" *ngIf="!item.photoUrl || brokenImages.has(item)"></div>
+
+        <div class="sold-overlay-small" *ngIf="!item.isAvailable">
+          <span>{{ 'SoldOut' | transloco }}</span>
+        </div>
+      </div>
+
+      <div class="item-details">
+        <div class="item-header">
+          <span class="item-name">{{ item.name[currentLang()] || item.name['en'] }}</span>
+          
+          <span class="item-price">
+            <span *ngIf="item.variants?.length" style="font-size: 0.8em; opacity: 0.8">
+              {{ 'From' | transloco }}
+            </span>
+            {{ item.price }} ₾
+          </span>
+        </div>
+        
+        <p class="item-desc" *ngIf="item.description">
+          {{ item.description[currentLang()] || item.description['en'] }}
+        </p>
+      </div>
+
+      <div class="search-order-controls">
+        <ng-container *ngIf="item.isAvailable; else unavailableMsg">
+          
+          <ng-container *ngIf="!item.variants || item.variants.length === 0">
+            <button
+              *ngIf="getItemQty(item) === 0"
+              class="btn-add-small"
+              (mousedown)="$event.preventDefault()"
+              (click)="handleAddToOrder(item)">
+              {{ 'Add' | transloco }}
+            </button>
+
+            <div *ngIf="getItemQty(item) > 0" class="qty-counter-small">
+              <button class="btn-qty-s" (mousedown)="$event.preventDefault()" (click)="removeFromOrder(item)">−</button>
+              <span class="qty-display-s">{{ getItemQty(item) }}</span>
+              <button class="btn-qty-s" (mousedown)="$event.preventDefault()" (click)="handleAddToOrder(item)">+</button>
+            </div>
+          </ng-container>
+
+          <ng-container *ngIf="item.variants && item.variants.length > 0">
+            <button
+              class="btn-add-small variant-btn"
+              (mousedown)="$event.preventDefault()"
+              (click)="handleAddToOrder(item)">
+              {{ 'Choose' | transloco }}
+            </button>
+          </ng-container>
+        </ng-container>
+
+        <ng-template #unavailableMsg>
+          <span class="unavailable-icon">⛔</span>
+        </ng-template>
+      </div>
+    </div>
+
+    <div *ngIf="filteredItems().length === 0" class="no-results">
+      <p>{{ 'No dishes found' | transloco }}</p>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="selectedItemForModal" class="modal-backdrop" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <img [src]="selectedItemForModal.photoUrl" class="modal-hero-img" />
+      <button class="modal-close-btn" (click)="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <h2>{{ selectedItemForModal.name[currentLang()] || selectedItemForModal.name['en'] }}</h2>
+      <p class="modal-desc">
+        {{ selectedItemForModal.description?.[currentLang()] || selectedItemForModal.description?.['en'] }}
+      </p>
+
+      <div class="variant-group" *ngIf="selectedItemForModal.variants?.length">
+        <h4>{{ 'Choose Size' | transloco }}</h4>
+        <div class="variant-list">
+          <label *ngFor="let v of selectedItemForModal.variants" 
+                 class="variant-row"
+                 [class.active]="tempSelectedVariant?.id === v.id">
+            <div class="v-left">
+              <input type="radio" 
+                     name="searchVariantSelector" 
+                     [value]="v" 
+                     [(ngModel)]="tempSelectedVariant">
+              <span class="v-name">{{ getVariantName(v) }}</span>
+            </div>
+             <span class="v-price">{{ v.price }} ₾</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="modal-qty-control">
+        <button class="qty-btn" (click)="decreaseModalQty()">−</button>
+        <span class="qty-val">{{ tempQty }}</span>
+        <button class="qty-btn" (click)="increaseModalQty()">+</button>
+      </div>
+
+      <button class="btn-confirm-add" (click)="confirmVariantAdd()">
+        <span>{{ 'Add' | transloco }}</span>
+        <span class="btn-separator">•</span>
+        <span class="btn-total">
+          {{ ((tempSelectedVariant ? tempSelectedVariant.price : selectedItemForModal.price) * tempQty) | number:'1.2-2' }} 
+          {{ selectedItemForModal.currency }}
+        </span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,59 +1,91 @@
-# MenuApp
+Markdown
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.2.
+# MenuApp: Multi-Tenant Restaurant Platform
 
-## Development server
+A scalable, multi-tenant web application designed to host and manage digital menus for multiple restaurants from a single codebase. Built with modern Angular (v21) and powered by Firebase, this platform features dynamic routing, role-based administration, and native multilingual data support.
 
-To start a local development server, run:
+## ✨ Key Features
+
+- **Multi-Tenant Architecture:** Dynamic routing (`/:restaurantSlug`) allows distinct restaurants (e.g., Askili, Khinkali House) to operate under a single application instance.
+- **Role-Based Access Control (RBAC):** Secure authentication powered by Firebase Auth, differentiating between Super Admins (global access) and Restaurant Owners (slug-specific access).
+- **Intuitive Admin Dashboard:** A dedicated management panel for authorized users to add, edit, delete, and reorder menu categories and dishes.
+- **Multilingual Data Handling:** Seamless dual-language support for menu items, configured with Georgian (ka) as the default data structure, gracefully falling back to English (en).
+- **Modern State Management:** Utilizes Angular Signals for highly reactive, glitch-free UI updates.
+- **Lightweight Styling:** Fully styled using plain CSS for optimal performance and simplified maintenance without preprocessor overhead.
+
+## 🛠️ Technology Stack
+
+- **Frontend Framework:** Angular 21 (Standalone Components, Signals, Control Flow)
+- **Styling:** Plain CSS
+- **Authentication:** Firebase Auth
+- **Hosting & Deployment:** Firebase Hosting
+- **Routing:** Angular Router (Dynamic slug matching and Route Guards)
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/)
+- [Angular CLI](https://github.com/angular/angular-cli) (`npm install -g @angular/cli`)
+- [Firebase CLI](https://firebase.google.com/docs/cli) (`npm install -g firebase-tools`)
+
+### Installation
+
+1. **Clone the repository:**
 
 ```bash
+   git clone <your-repository-url>
+   cd demo-menu-app-slugs
+```
+
+2. Install dependencies:
+
+```Bash
+npm install
+Development Server
+```
+
+3. Run the local development server:
+
+```Bash
 ng serve
+Navigate to http://localhost:4200/. The application will automatically reload if you change any of the source files.
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+To test specific tenants, navigate directly to their slug (e.g., http://localhost:4200/askili).
 
-## Code scaffolding
+## 🔐 Authentication & Roles
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The application uses Route Guards (canActivate) to protect administrative areas.
 
-```bash
-ng generate component component-name
-```
+Login Route: /:restaurantSlug/login
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Admin Dashboard: /:restaurantSlug/admin
 
-```bash
-ng generate --help
-```
+Roles:
 
-## Building
+Super Admin: Master account with access to manage all restaurant slugs.
 
-To build the project run:
+Restaurant Owner: Restricted to managing the specific slug matching their registered Firebase email.
 
-```bash
+## 📦 Building and Deployment
+
+This project is configured for deployment via Firebase Hosting.
+
+Build the production bundle:
+
+```Bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Deploy to Firebase:
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```Bash
+firebase deploy
 ```
 
-## Running end-to-end tests
+## 🧪 Testing
 
-For end-to-end (e2e) testing, run:
+Unit Tests: Run ng test to execute tests via the Vitest runner.
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+End-to-End Tests: Run ng e2e (Requires configuring an e2e testing framework).

@@ -1,0 +1,1153 @@
+{
+  "name": { "ka": "ასკილი", "en": "Rosehip", "ru": "Шиповник" },
+  "description": {
+    "ka": "საუკეთესო ხინკალი თბილისში. ტრადიციული ქართული კერძები და მყუდრო გარემო",
+    "en": "The best Khinkali in Tbilisi. Traditional Georgian dishes and a cozy atmosphere",
+    "ru": "Лучшие хинкали в Тбилиси. Традиционные грузинские блюда и уютная атмосфера"
+  },
+  "keywords": {
+    "ka": "ხინკალი, ქართული სამზარეულო, რესტორანი, თბილისი, მიტანა",
+    "en": "khinkali, georgian cuisine, restaurant, tbilisi, delivery",
+    "ru": "хинкали, грузинская кухня, ресторан, тбилиси, доставка"
+  },
+  "addressDev": {
+    "ka": "რუსთაველის გამზ. 12, თბილისი",
+    "en": "12 Rustaveli Ave, Tbilisi",
+    "ru": "Просп. Руставели 12, Тбилиси"
+  },
+  "restaurantPhone": 995555123456,
+  "restaurantEmail": "info@askili.ge",
+  "restaurantWebsite": "https://askili.ge",
+  "brandLogoUrl": "assets/logo/askili/askili-logo-2 - Copy.png",
+  "themeColor": "#FF9800",
+  "menu": [
+    {
+      "categoryId": "cat-dough",
+      "sortOrder": 1,
+      "name": { "ka": "ცომეული", "en": "Dough & Pastry", "ru": "Выпечка" },
+      "items": [
+        {
+          "id": "dough-chvishtari",
+          "name": { "ka": "ჭვიშტარი", "en": "Chvishtari", "ru": "Чвиштари" },
+          "description": {
+            "ka": "სიმინდის ფქვილი, სულგუნი, შებოლილი სულგუნი",
+            "en": "Corn flour, sulguni cheese, smoked sulguni",
+            "ru": "Кукурузная мука, сыр сулугуни, копченый сулугуни"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1630405433878-3a985657370c?q=80&w=600&auto=format&fit=crop",
+          "price": 10.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dough-khachapuri-megruli",
+          "name": {
+            "ka": "მეგრული ხაჭაპური",
+            "en": "Megrelian Khachapuri",
+            "ru": "Мегрельский Хачапури"
+          },
+          "description": {
+            "ka": "ცომი, იმერული ყველი, სულგუნი",
+            "en": "Dough, Imeretian cheese, sulguni",
+            "ru": "Тесто, имеретинский сыр, сулугуни"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1647437873099-073841e7f671?q=80&w=600&auto=format&fit=crop",
+          "price": 20.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dough-khachapuri-adjaruli-3cheese",
+          "name": {
+            "ka": "აჭარული ხაჭაპური სამი ყველით",
+            "en": "Adjaruli Khachapuri with 3 Cheeses",
+            "ru": "Аджарский Хачапури с 3 сырами"
+          },
+          "description": {
+            "ka": "მოცარელა, იმერული ყველი, ობიანი ყველი, ცომი, კვერცხი, კარაქი",
+            "en": "Mozzarella, Imeretian cheese, blue cheese, dough, egg, butter",
+            "ru": "Моцарелла, имеретийский сыр, сыр с голубой плесенью, тесто, яйцо, масло"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1624300603538-1207400f4116?q=80&w=600&auto=format&fit=crop",
+          "price": 18.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dough-khachapuri-imeruli",
+          "name": {
+            "ka": "იმერული ხაჭაპური",
+            "en": "Imeretian Khachapuri",
+            "ru": "Имеретинский Хачапури"
+          },
+          "description": { "ka": "ცომი, იმერული ყველი", "en": "Dough, Imeretian cheese", "ru": "Тесто, имеретинский сыр" },
+          "photoUrl": "https://images.unsplash.com/photo-1633503250965-055a420b9b38?q=80&w=600&auto=format&fit=crop",
+          "price": 17.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dough-khachapuri-adjaruli",
+          "name": {
+            "ka": "აჭარული ხაჭაპური",
+            "en": "Adjaruli Khachapuri",
+            "ru": "Аджарский Хачапури"
+          },
+          "description": {
+            "ka": "ცომი, იმერული ყველი, სულგუნი, კვერცხი, კარაქი",
+            "en": "Dough, Imeretian cheese, sulguni, egg, butter",
+            "ru": "Тесто, имеретинский сыр, сулгуни, яйцо, масло"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1576510803112-a7b326071064?q=80&w=600&auto=format&fit=crop",
+          "price": 15.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dough-lobiani",
+          "name": { "ka": "ლობიანი", "en": "Lobiani", "ru": "Лобиани" },
+          "description": { "ka": "ცომი, ლობიო, სუნელები", "en": "Dough, beans, spices", "ru": "Тесто, фасоль, специи" },
+          "photoUrl": "https://images.unsplash.com/photo-1606101237207-88ebf2390885?q=80&w=600&auto=format&fit=crop",
+          "price": 13.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-bread",
+      "sortOrder": 2,
+      "name": { "ka": "პური", "en": "Bread", "ru": "Хлеб" },
+      "items": [
+        {
+          "id": "bread-mchadi",
+          "name": { "ka": "მჭადი (2 ც)", "en": "Mchadi (2 pcs)", "ru": "Мчади (2 шт)" },
+          "description": { "ka": "სიმინდის ფქვილი", "en": "Corn flour", "ru": "Кукурузная мука" },
+          "photoUrl": "https://images.unsplash.com/photo-1628173549727-2c5603c73335?q=80&w=600&auto=format&fit=crop",
+          "price": 5.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-frozen",
+      "sortOrder": 3,
+      "name": { "ka": "გაყინული ნაწარმი", "en": "Frozen Goods", "ru": "Замороженные продукты" },
+      "items": [
+        {
+          "id": "frozen-pelmeni",
+          "name": {
+            "ka": "პელმენი საქონლის ხორცით (გაყინული)",
+            "en": "Beef Pelmeni (Frozen)",
+            "ru": "Пельмени с говядиной (Замороженные)"
+          },
+          "description": {
+            "ka": "ხორბლის ფქვილი, საქონლის ხორცი, ღორის ქონი, ხახვი, ნიორი, წიწაკა, ქინძი, მარილი",
+            "en": "Wheat flour, beef, pork fat, onion, garlic, pepper, coriander, salt",
+            "ru": "Пшеничная мука, говядина, свиной жир, лук, чеснок, перец, кинза, сальса"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1590502593747-42a996133562?q=80&w=600&auto=format&fit=crop",
+          "price": 11.5,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-drinks-soft",
+      "sortOrder": 4,
+      "name": {
+        "ka": "გამაგრილებელი სასმელი",
+        "en": "Soft Drinks",
+        "ru": "Прохладительные напитки"
+      },
+      "items": [
+        {
+          "id": "drink-mineral-05",
+          "name": {
+            "ka": "მინერალური წყალი 0.5",
+            "en": "Mineral Water 0.5L",
+            "ru": "Минеральная вода 0.5л"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1618331835717-801e976710b2?q=80&w=600&auto=format&fit=crop",
+          "price": 3.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        },
+        {
+          "id": "drink-coke-05",
+          "name": {
+            "ka": "კოკა-კოლა 0.5",
+            "en": "Coca-Cola 0.5L",
+            "ru": "Кока-Кола 0.5л"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=600&auto=format&fit=crop",
+          "price": 3.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        },
+        {
+          "id": "drink-water-033",
+          "name": { "ka": "წყალი 0.33", "en": "Water 0.33L", "ru": "Вода 0.33л"},
+          "photoUrl": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=600&auto=format&fit=crop",
+          "price": 2.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        },
+        {
+          "id": "drink-lemonade-05",
+          "name": { "ka": "ლიმონათი 0.5", "en": "Lemonade 0.5L", "ru": "Лимонад 0.5л"},
+          "photoUrl": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop",
+          "price": 4.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-drinks-alcohol",
+      "sortOrder": 5,
+      "name": { "ka": "ალკოჰოლური სასმელი", "en": "Alcoholic Drinks", "ru": "Алкогольные напитки" },
+      "items": [
+        {
+          "id": "drink-beer-kazbegi",
+          "name": { "ka": "ყაზბეგი 0.5", "en": "Kazbegi 0.5L", "ru": "Казбеги 0.5л"},
+          "photoUrl": "https://images.unsplash.com/photo-1608270586620-248524c67de9?q=80&w=600&auto=format&fit=crop",
+          "price": 6.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        },
+        {
+          "id": "drink-beer-kayaki",
+          "name": { "ka": "კაიაკი 0.5", "en": "Kayaki 0.5L", "ru": "Каяки 0.5л"},
+          "photoUrl": "https://images.unsplash.com/photo-1608270586620-248524c67de9?q=80&w=600&auto=format&fit=crop",
+          "price": 6.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-pizza",
+      "sortOrder": 6,
+      "name": { "ka": "პიცა", "en": "Pizza", "ru": "Пицца" },
+      "items": [
+        {
+          "id": "pizza-pepperoni",
+          "name": { "ka": "პიცა პეპერონი", "en": "Pizza Pepperoni", "ru": "Пицца Пепперони" },
+          "description": {
+            "ka": "პიცის სოუსი, მოცარელა, სერველადი, ორეგანო, პეპერონის სოუსი",
+            "en": "Pizza sauce, mozzarella, cervelat, oregano, pepperoni sauce",
+            "ru": "Пицца-соус, моцарелла, сервелат, орегано, соус пепперони"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=600&auto=format&fit=crop",
+          "price": 24.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "pizza-ham-mushroom",
+          "name": {
+            "ka": "პიცა ლორით და სოკოთი",
+            "en": "Pizza with Ham and Mushrooms",
+            "ru": "Пицца с ветчиной и грибами"
+          },
+          "description": {
+            "ka": "პიცის სოუსი, მოცარელა, ლორი, ქამა სოკო, ორეგანო",
+            "en": "Pizza sauce, mozzarella, ham, champignons, oregano",
+            "ru": "Пицца-соус, моцарелла, ветчина, шампиньоны, орегано"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop",
+          "price": 23.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "pizza-4cheese",
+          "name": { "ka": "ოთხი ყველი", "en": "Four Cheese Pizza", "ru": "Пицца Четыре Сыра" },
+          "description": {
+            "ka": "პიცის ცომი, პიცის სოუსი, ჩედარი, პამეზანი, მოცარელა, ლურჯი ყველი",
+            "en": "Pizza dough, pizza sauce, cheddar, parmesan, mozzarella, blue cheese",
+            "ru": "Тесто для пиццы, соус для пиццы, чеддер, пармезан, моцарелла, голубой сыр"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1573821663912-569905455b1c?q=80&w=600&auto=format&fit=crop",
+          "price": 26.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "pizza-vegan",
+          "name": { "ka": "ვეგანური პიცა", "en": "Vegan Pizza", "ru": "Веганская пицца" },
+          "description": {
+            "ka": "პიცის სოუსი, ბულგარული წიწაკა, სოკო, მაიონეზი",
+            "en": "Pizza sauce, bell pepper, mushrooms, mayonnaise",
+            "ru": "Соус для пиццы, болгарский перец, грибы, майонез"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1585238342024-78d387f4a707?q=80&w=600&auto=format&fit=crop",
+          "price": 18.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting", "vegan"]
+        },
+        {
+          "id": "pizza-margherita",
+          "name": { "ka": "პიცა მარგარიტა", "en": "Pizza Margherita", "ru": "Пицца Маргарита" },
+          "description": {
+            "ka": "პიცის სოუსი, მოცარელა, პომიდორი, ორეგანო",
+            "en": "Pizza sauce, mozzarella, tomato, oregano",
+            "ru": "Пицца-соус, моцарелла, помидоры, орегано"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=600&auto=format&fit=crop",
+          "price": 20.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-burgers",
+      "sortOrder": 7,
+      "name": {
+        "ka": "ბურგერი და სენდვიჩი",
+        "en": "Burgers & Sandwiches",
+        "ru": "Бургеры и Сэндвичи"
+      },
+      "items": [
+        {
+          "id": "burger-cheese",
+          "name": {
+            "ka": "ბურგერი ყველის სოუსით",
+            "en": "Burger with Cheese Sauce",
+            "ru": "Бургер с сырным соусом"
+          },
+          "description": {
+            "ka": "საქონლის ხორცი,ხახვი,ნიორი,მარინადი,ყველის სოუსი,კვერცხი, სეზამის მარცვლები,მდოგვის მარცვალი,რძე,ფრი",
+            "en": "Beef, onion, garlic, marinade, cheese sauce, egg, sesame seeds, mustard seeds, milk, fries",
+            "ru": "Говядина, лук, чеснок, маринад, сырный соус, яйцо, семена кунжута, семена горчицы, молоко, картофель фри"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop",
+          "price": 25.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "sandwich-chicken",
+          "name": { "ka": "სენდვიჩი ქათმით", "en": "Chicken Sandwich", "ru": "Сэндвич с курицей" },
+          "description": {
+            "ka": "ტოსტის პური, ქათმის ფილე, პომიდორი, ჩედარი, სალათის ფოთოლი, შავი წიწაკა, ფრი",
+            "en": "Toast bread, chicken fillet, tomato, cheddar, lettuce, black pepper, fries",
+            "ru": "Тост, куриное филе, помидор, сыр чеддер, салат, черный перец, картофель фри"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1521390188846-e2a3a97453a0?q=80&w=600&auto=format&fit=crop",
+          "price": 19.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "burger-chicken",
+          "name": { "ka": "ქათმის ბურგერი", "en": "Chicken Burger", "ru": "Куриный бургер" },
+          "description": {
+            "ka": "ქათმის ხორცი, პური, მექსიკური სოუსი, სალათის ფოთოლი, პომიდორი, კეტჩუპი, ფრი",
+            "en": "Chicken meat, bread, Mexican sauce, lettuce, tomato, ketchup, fries",
+            "ru": "Куриное мясо, хлеб, мексиканский соус, салат-латук, помидор, кетчуп, картофель фри"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1615297928064-24977384d0f9?q=80&w=600&auto=format&fit=crop",
+          "price": 15.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-garnish",
+      "sortOrder": 8,
+      "name": { "ka": "გარნირი", "en": "Garnish / Sides", "ru": "Гарниры" },
+      "items": [
+        {
+          "id": "side-veg-grill",
+          "name": { "ka": "ბოსტნეული გრილზე", "en": "Grilled Vegetables", "ru": "Овощи на гриле" },
+          "description": {
+            "ka": "ბულგარული წიწაკა, სტაფილო, პომიდორი, ბროკოლი, ყვავილოვანი კომბოსტო, სოკო, ბალზამირებული ძმარი",
+            "en": "Bell pepper, carrot, tomato, broccoli, cauliflower, mushroom, balsamic vinegar",
+            "ru": "Болгарский перец, морковь, помидор, брокколи, цветная капуста, грибы, бальзамический уксус"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?q=80&w=600&auto=format&fit=crop",
+          "price": 15.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        },
+        {
+          "id": "side-mexican-pot",
+          "name": {
+            "ka": "კარტოფილი მექსიკურად",
+            "en": "Mexican Potatoes",
+            "ru": "Картофель по-мексикански"
+          },
+          "description": {
+            "ka": "მექსიკური კარტოფილი, სუნელი, მექსიკურის სოუსი",
+            "en": "Mexican potatoes, spices, Mexican sauce",
+            "ru": "Мексиканский картофель, специи, мексиканский соус"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1573080496982-b9418e62431f?q=80&w=600&auto=format&fit=crop",
+          "price": 10.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        },
+        {
+          "id": "side-biscuit-garlic",
+          "name": {
+            "ka": "ორცხობილა ნივრით და ყველით",
+            "en": "Garlic and Cheese Biscuits",
+            "ru": "Печенье с чесноком и сыром"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1573140247632-f84660f67627?q=80&w=600&auto=format&fit=crop",
+          "price": 9.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "side-fries",
+          "name": { "ka": "ფრი", "en": "French Fries", "ru": "Картофель фри" },
+          "description": { "ka": "კარტოფილი ფრი, კეჩუპი", "en": "French fries, ketchup", "ru": "Картофель фри, кетчуп" },
+          "photoUrl": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?q=80&w=600&auto=format&fit=crop",
+          "price": 9.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-pasta",
+      "sortOrder": 9,
+      "name": { "ka": "პასტა", "en": "Pasta", "ru": "Паста" },
+      "items": [
+        {
+          "id": "pasta-spinach",
+          "name": {
+            "ka": "პასტა ისპანახით და კრემყველით",
+            "en": "Pasta with Spinach and Cream Cheese",
+            "ru": "Паста со шпинатом и сливочным сыром"
+          },
+          "description": {
+            "ka": "პასტა \"ტალიატელი\", კრემყველი, ისპანახი, ნაღები",
+            "en": "Tagliatelle pasta, cream cheese, spinach, cream",
+            "ru": "Паста Тальятелле, сливочный сыр, шпинат, сливки"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1612874742237-6526221588e3?q=80&w=600&auto=format&fit=crop",
+          "price": 21.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "pasta-carbonara",
+          "name": { "ka": "კარბონარა", "en": "Carbonara", "ru": "Карбонара" },
+          "description": {
+            "ka": "პასტა \"ტალიატელი\", ნაღები, კვერცხი, ბეკონი",
+            "en": "Tagliatelle pasta, cream, egg, bacon",
+            "ru": "Паста Тальятелле, сливки, яйцо, бекон"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1612874742237-6526221588e3?q=80&w=600&auto=format&fit=crop",
+          "price": 19.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "pasta-shrimp",
+          "name": {
+            "ka": "პასტა კრევეტებით",
+            "en": "Pasta with Shrimp",
+            "ru": "Паста с креветками"
+          },
+          "description": {
+            "ka": "პასტა (ტალიატელი), კრევეტები, პესტოს სოუსი, ლიმონი",
+            "en": "Tagliatelle pasta, shrimp, pesto sauce, lemon",
+            "ru": "Паста Тальятелле, креветки, соус песто, лимон"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?q=80&w=600&auto=format&fit=crop",
+          "price": 28.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-main-dishes",
+      "sortOrder": 10,
+      "name": { "ka": "მთავარი კერძები", "en": "Main Dishes", "ru": "Основные блюда" },
+      "items": [
+        {
+          "id": "main-kiev-cutlet",
+          "name": {
+            "ka": "კიევური კატლეტი ძაძიკის სოუსით",
+            "en": "Kiev Cutlet with Tzatziki Sauce",
+            "ru": "Котлета по-киевски с соусом цацики"
+          },
+          "description": {
+            "ka": "ქათმის ხორცი, კარაქი, კამა, არაჟანი, პიტნა, ნიორი, კიტრი, პომიდორი, პიურე",
+            "en": "Chicken, butter, dill, sour cream, mint, garlic, cucumber, tomato, puree",
+            "ru": "Курица, сливочное масло, укроп, сметана, мята, чеснок, огурец, помидор, томатное пюре"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1616428753177-3e1cb0279d03?q=80&w=600&auto=format&fit=crop",
+          "price": 21.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "main-quesadilla",
+          "name": { "ka": "კესადია", "en": "Quesadilla", "ru": "Кесадилья" },
+          "description": {
+            "ka": "ქათმის მკერდი, ტორტია, ყველი \"ჩედარი\", ბულგარული წიწაკა, მექსიკურის სოუსი, წიწაკა",
+            "en": "Chicken breast, tortilla, cheddar cheese, bell pepper, Mexican sauce, pepper",
+            "ru": "Куриная грудка, тортилья, сыр чеддер, болгарский перец, мексиканский соус, перец"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1618040996337-56904b7850b9?q=80&w=600&auto=format&fit=crop",
+          "price": 23.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "main-elarji-balls",
+          "name": {
+            "ka": "ელარჯის ბურთულები ბაჟესთან ერთად",
+            "en": "Elarji Balls with Baje",
+            "ru": "Эларджи шарики с баже"
+          },
+          "description": {
+            "ka": "ღერღილი, სულგუნი, შებოლილი სულგუნი, კვერცხი, საფანელი, ფქვილი",
+            "en": "Coarse cornmeal, sulguni, smoked sulguni, egg, breadcrumbs, flour",
+            "ru": "Крупа кукурузная грубого помола, сулугуни, сулугуни копченый, яйцо, сухари панировочные, мука"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1606525437679-037aac74a47c?q=80&w=600&auto=format&fit=crop",
+          "price": 17.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-soups",
+      "sortOrder": 11,
+      "name": { "ka": "წვნიანი", "en": "Soups", "ru": "Супы" },
+      "items": [
+        {
+          "id": "soup-pelmeni",
+          "name": { "ka": "პელმენის წვნიანი", "en": "Pelmeni Soup", "ru": "Суп с пельменями" },
+          "description": {
+            "ka": "საქონლის ხორცი, ღორის ხორცი, სუნელი, მწვანილი, ნიორი, არაჟანი",
+            "en": "Beef, pork, spices, herbs, garlic, sour cream",
+            "ru": "Говядина, свинина, специи, травы, чеснок, сметана"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=600&auto=format&fit=crop",
+          "price": 16.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "soup-pumpkin-cream",
+          "name": {
+            "ka": "გოგრის კრემ-სუპი",
+            "en": "Pumpkin Cream Soup",
+            "ru": "Тыквенный крем-суп"
+          },
+          "description": {
+            "ka": "გოგრა, ნაღები, დარიჩინი, ფორთოხალი, პარმეზანი, გოგრის თესლი",
+            "en": "Pumpkin, cream, cinnamon, orange, parmesan, pumpkin seeds",
+            "ru": "Тыква, сливки, корица, апельсин, пармезан, тыквенные семечки"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2b?q=80&w=600&auto=format&fit=crop",
+          "price": 15.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "soup-mushroom-cream",
+          "name": {
+            "ka": "სოკოს კრემ-სუპი",
+            "en": "Mushroom Cream Soup",
+            "ru": "Грибной крем-суп"
+          },
+          "description": {
+            "ka": "სოკო, ნაღები, ნიორი, ხახვი, პარმეზანი",
+            "en": "Mushroom, cream, garlic, onion, parmesan",
+            "ru": "Грибы, сливки, чеснок, лук, пармезан"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1544510802-36c5842851f6?q=80&w=600&auto=format&fit=crop",
+          "price": 15.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "soup-chikhirtma",
+          "name": { "ka": "ჩიხირთმა", "en": "Chikhirtma", "ru": "Чихиртма" },
+          "description": {
+            "ka": "ქათმის ხორცი, ქათმის ბულიონი, კვერცხი, ძმარი",
+            "en": "Chicken meat, chicken broth, egg, vinegar",
+            "ru": "Куриное мясо, куриный бульон, яйцо, уксус"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1626020142351-169706df3513?q=80&w=600&auto=format&fit=crop",
+          "price": 15.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-sauces",
+      "sortOrder": 12,
+      "name": { "ka": "სოუსები", "en": "Sauces", "ru": "Соусы" },
+      "items": [
+        {
+          "id": "sauce-croutons",
+          "name": { "ka": "სუხარები", "en": "Croutons", "ru": "Сухарики"},
+          "photoUrl": "https://images.unsplash.com/photo-1527661591475-527312dd65f5?q=80&w=600&auto=format&fit=crop",
+          "price": 3.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        },
+        {
+          "id": "sauce-mushroom",
+          "name": { "ka": "სოკოს სოუსი", "en": "Mushroom Sauce", "ru": "Грибной соус"},
+          "photoUrl": "https://images.unsplash.com/photo-1477505993974-61e6bd656d82?q=80&w=600&auto=format&fit=crop",
+          "price": 6.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "sauce-cheese",
+          "name": { "ka": "ყველის სოუსი", "en": "Cheese Sauce", "ru": "Сырный соус"},
+          "photoUrl": "https://images.unsplash.com/photo-1600850056064-a8b380df8395?q=80&w=600&auto=format&fit=crop",
+          "price": 5.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "sauce-tomato-salsa",
+          "name": {
+            "ka": "პომიდვრის სალსა",
+            "en": "Tomato Salsa",
+            "ru": "Томатная сальса"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1599581881736-231a47738bc0?q=80&w=600&auto=format&fit=crop",
+          "price": 5.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-salad",
+      "sortOrder": 13,
+      "name": { "ka": "სალათი", "en": "Salads", "ru": "Салаты" },
+      "items": [
+        {
+          "id": "salad-greek",
+          "name": { "ka": "ბერძნული სალათი", "en": "Greek Salad", "ru": "Греческий салат" },
+          "description": {
+            "ka": "სალათის ფოთოლი, ბულგარული, ჩერი პომიდორი, ფეტა, სუნელები, ზეითუნის ზეთი, ბალზამიკო, ზეთისხილი",
+            "en": "Lettuce, bell pepper, cherry tomato, feta, spices, olive oil, balsamic, olives",
+            "ru": "Салат-латук, болгарский перец, помидоры черри, фета, специи, оливковое масло, бальзамический уксус, оливки"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=600&auto=format&fit=crop",
+          "price": 16.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "salad-3berry",
+          "name": {
+            "ka": "სამი კენკრის სალათა",
+            "en": "Three Berry Salad",
+            "ru": "Салат три ягоды"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=600&auto=format&fit=crop",
+          "price": 18.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        },
+        {
+          "id": "salad-caesar",
+          "name": { "ka": "ცეზარი", "en": "Caesar Salad", "ru": "Цезарь" },
+          "description": {
+            "ka": "ქათმის ფილე, სალათის ფურცელი, ზეითუნის ზეთი, კვერცხი, პარმეზანი, ჩერი პომიდორი, კრუტონი",
+            "en": "Chicken fillet, lettuce, olive oil, egg, parmesan, cherry tomato, croutons",
+            "ru": "Куриное филе, салат-латук, оливковое масло, яйцо, пармезан, помидоры черри, гренки"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?q=80&w=600&auto=format&fit=crop",
+          "price": 21.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "salad-cucumber-tomato-walnut",
+          "name": {
+            "ka": "კიტრი-პომიდვრის სალათი ნიგვზით",
+            "en": "Cucumber and Tomato Salad with Walnuts",
+            "ru": "Салат из огурцов и помидоров с орехами"
+          },
+          "description": {
+            "ka": "კიტრი, პომიდორი, ხახვი, მწვანილი, ნიგოზი",
+            "en": "Cucumber, tomato, onion, greens, walnut",
+            "ru": "Огурец, помидор, лук, зелень, грецкий орех"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1533089602521-0421e4285b7e?q=80&w=600&auto=format&fit=crop",
+          "price": 12.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-dessert",
+      "sortOrder": 14,
+      "name": { "ka": "დესერტი", "en": "Dessert", "ru": "Десерт" },
+      "items": [
+        {
+          "id": "dessert-glass-3choco",
+          "name": {
+            "ka": "ჭიქის ცივი დესერტი სამი შოკოლადის",
+            "en": "Cold Glass Dessert 3 Chocolates",
+            "ru": "Холодный десерт 3 шоколада"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1563729768-b655966c06a3?q=80&w=600&auto=format&fit=crop",
+          "price": 7.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-cake-3choco",
+          "name": {
+            "ka": "სამი შოკოლადის ტორტი (8 ნაჭრიანი)",
+            "en": "Three Chocolate Cake (8 slices)",
+            "ru": "Торт Три Шоколада (8 кусков)"
+          },
+          "description": {
+            "ka": "დიამეტრი - 15 სმ , სიმაღლე - 9 სმ . რძიანი შოკოლადი, თეთრი შოკოლადი, შავი შოკოლადი, კვერცხი, ფქვილი, შაქარი, კაკაო, გამაფხვიერებელი",
+            "en": "Diameter - 15 cm, Height - 9 cm. Milk chocolate, white chocolate, dark chocolate, egg, flour, sugar, cocoa, baking powder",
+            "ru": "Диаметр - 15 см, высота - 9 см. Молочный шоколад, белый шоколад, темный шоколад, яйцо, мука, сахар, какао, разрыхлитель"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop",
+          "price": 45.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-mini-cake",
+          "name": { "ka": "მინი ტორტი", "en": "Mini Cake", "ru": "Мини Торт" },
+          "description": {
+            "ka": "დიამეტრი - 9 სმ სიმაღლე - 6 სმ",
+            "en": "Diameter - 9 cm, Height - 6 cm",
+            "ru": "Диаметр - 9 см, высота - 6 см"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&auto=format&fit=crop",
+          "price": 15.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-crepe-caramel",
+          "name": {
+            "ka": "კრეპები კარამელით",
+            "en": "Crepes with Caramel",
+            "ru": "Крепы с карамелью"
+          },
+          "description": {
+            "ka": "რძე, კვერცხი, შაქარი, ფქვილი, სოდა, ზეთი, ნუთელა, კარამელი, ნაყინი",
+            "en": "Milk, egg, sugar, flour, soda, oil, Nutella, caramel, ice cream",
+            "ru": "Молоко, яйцо, сахар, мука, сода, масло, Нутелла, карамель, мороженое"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1519676867240-f03562e64548?q=80&w=600&auto=format&fit=crop",
+          "price": 14.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-crepe-fasting-jam",
+          "name": {
+            "ka": "სამარხვო კრეპები ჯემით",
+            "en": "Fasting Crepes with Jam",
+            "ru": "Постные крепы с джемом"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1504113882835-1a7fa0178516?q=80&w=600&auto=format&fit=crop",
+          "price": 12.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": ["fasting"]
+        },
+        {
+          "id": "dessert-crepe-fruit-cream",
+          "name": {
+            "ka": "კრეპები ხილითა და არაჟნის კრემით",
+            "en": "Crepes with Fruit and Sour Cream",
+            "ru": "Крепы с фруктами и сметанным кремом"
+          },
+          "description": {
+            "ka": "რძე, კვერცხი, შაქარი, ფქვილი, სოდა, ზეთი, არაჟანი, კენკრა",
+            "en": "Milk, egg, sugar, flour, soda, oil, sour cream, berries",
+            "ru": "Молоко, яйцо, сахар, мука, сода, масло, сметана, ягоды"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1481671703460-040cb8a2d909?q=80&w=600&auto=format&fit=crop",
+          "price": 14.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-lava-cake",
+          "name": {
+            "ka": "ლავა ქეიქი ნაყინით",
+            "en": "Lava Cake with Ice Cream",
+            "ru": "Лава-кейк с мороженым"
+          },
+          "description": {
+            "ka": "შოკოლადი, კვერცხი, შაქარი, ფქვილი, კარაქი, ნაყინი",
+            "en": "Chocolate, egg, sugar, flour, butter, ice cream",
+            "ru": "Шоколад, яйцо, сахар, мука, сливочное масло, мороженое"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?q=80&w=600&auto=format&fit=crop",
+          "price": 13.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-cheesecake",
+          "name": { "ka": "ჩიზქეიქი", "en": "Cheesecake", "ru": "Чизкейк" },
+          "description": {
+            "ka": "კრემყველი, კვერცხი, შაქარი, ფქვილი,არაჟანი, ნაღები",
+            "en": "Cream cheese, egg, sugar, flour, sour cream, cream",
+            "ru": "Сливочный сыр, яйцо, сахар, мука, сметана, сливки"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1524351199678-c41985b047bf?q=80&w=600&auto=format&fit=crop",
+          "price": 10.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-carrot-cake",
+          "name": { "ka": "სტაფილოს კექსი", "en": "Carrot Cake", "ru": "Морковный кекс"},
+          "photoUrl": "https://images.unsplash.com/photo-1607301406259-dfb186e15de8?q=80&w=600&auto=format&fit=crop",
+          "price": 12.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-shu-choco",
+          "name": {
+            "ka": "ფრანგული შუ შოკოლადის კრემით",
+            "en": "French Choux with Chocolate Cream",
+            "ru": "Французское Шу с шоколадным кремом"
+          },
+          "description": {
+            "ka": "კვერცხი, შაქარი, ფქვილი, კარაქი, რძე, სახამებელი",
+            "en": "Egg, sugar, flour, butter, milk, starch",
+            "ru": "Яйцо, сахар, мука, сливочное масло, молоко, крахмал"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1619875082464-9ae9d2b2723d?q=80&w=600&auto=format&fit=crop",
+          "price": 4.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-chinese-cake",
+          "name": {
+            "ka": "ჩინური ტორტი (პატარა)",
+            "en": "Chinese Cake (Small)",
+            "ru": "Китайский торт (маленький)"
+          },
+          "description": {
+            "ka": "სეზონური ხილი, რძე, კარაქი, შაქარი, სიმინდის სახამებელი",
+            "en": "Seasonal fruit, milk, butter, sugar, corn starch",
+            "ru": "Сезонные фрукты, молоко, сливочное масло, сахар, кукурузный крахмал"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1563729768-b655966c06a3?q=80&w=600&auto=format&fit=crop",
+          "price": 5.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-strudel-cherry",
+          "name": {
+            "ka": "შტრუდელი ალუბლითა და ნაყინით",
+            "en": "Cherry Strudel with Ice Cream",
+            "ru": "Штрудель с вишней и мороженым"
+          },
+          "description": {
+            "ka": "ალუბალი, ნიგოზი, შაქარი, ფენოვანი ცომი, ნაყინი",
+            "en": "Cherry, walnut, sugar, puff pastry, ice cream",
+            "ru": "Вишня, грецкие орехи, сахар, слоеное тесто, мороженое"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1599321526683-176c5b5974c4?q=80&w=600&auto=format&fit=crop",
+          "price": 13.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-cake-choco-cherry-10",
+          "name": {
+            "ka": "შოკოლადის ტორტი ფრანგული კრემით და ალუბლით (10 ნაჭრიანი)",
+            "en": "Chocolate Cake with French Cream and Cherry (10 slices)",
+            "ru": "Шоколадный торт с французским кремом и вишней (10 кусков)"
+          },
+          "description": {
+            "ka": "დიამეტრი - 18 სმ , სიმაღლე - 8 სმ . არაჟანი,ნაღები, შაქარი, ფქვილი, კაკაო, გამაფხვიერებელი, შოკოლადი, ალუბალი",
+            "en": "Diameter - 18 cm, Height - 8 cm. Sour cream, cream, sugar, flour, cocoa, baking powder, chocolate, cherry",
+            "ru": "Диаметр - 18 см, высота - 8 см. Состав: сметана, сливки, сахар, мука, какао, разрыхлитель, шоколад, вишня"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop",
+          "price": 55.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-crepe-nutella",
+          "name": {
+            "ka": "კრეპები ნუთელათი და ბანანით",
+            "en": "Crepes with Nutella and Banana",
+            "ru": "Крепы с Нутеллой и бананом"
+          },
+          "description": {
+            "ka": "რძე, კვერცხი, შაქარი, ფქვილი, სოდა, ზეთი, ნუთელა, ბანანი",
+            "en": "Milk, egg, sugar, flour, soda, oil, Nutella, banana",
+            "ru": "Молоко, яйцо, сахар, мука, сода, масло, Нутелла, банан"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1519676867240-f03562e64548?q=80&w=600&auto=format&fit=crop",
+          "price": 14.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-apple",
+          "name": { "ka": "ვაშლის დესერტი", "en": "Apple Dessert", "ru": "Яблочный десерт" },
+          "description": {
+            "ka": "კვერცხი, შაქარი, ფქვილი, ვაშლი, კარაქი, არაჟანი",
+            "en": "Egg, sugar, flour, apple, butter, sour cream",
+            "ru": "Яйцо, сахар, мука, яблоко, сливочное масло, сметана"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?q=80&w=600&auto=format&fit=crop",
+          "price": 20.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-crepe-cottage",
+          "name": {
+            "ka": "კრეპები ხაჭოთი და ქიშმიშით",
+            "en": "Crepes with Cottage Cheese and Raisins",
+            "ru": "Крепы с творогом и изюмом"
+          },
+          "description": {
+            "ka": "რძე, კვერცხი, შაქარი, ფქვილი, სოდა, ზეთი, ხაჭო, ქიშმიში, თაფლი",
+            "en": "Milk, egg, sugar, flour, soda, oil, cottage cheese, raisins, honey",
+            "ru": "Молоко, яйцо, сахар, мука, сода, масло, творог, изюм, мед"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1584278432378-d4d039736fba?q=80&w=600&auto=format&fit=crop",
+          "price": 14.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-baklava",
+          "name": { "ka": "ფახლავა", "en": "Baklava", "ru": "Пахлава"},
+          "photoUrl": "https://images.unsplash.com/photo-1598155523122-38423ab4d62b?q=80&w=600&auto=format&fit=crop",
+          "price": 5.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-valentine-box",
+          "name": {
+            "ka": "ვალენტინობის ბოქსი",
+            "en": "Valentine's Box",
+            "ru": "Бокс на День Валентина"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop",
+          "price": 14.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-bounty",
+          "name": { "ka": "ბაუნტი", "en": "Bounty", "ru": "Баунти" },
+          "description": {
+            "ka": "ქოქოსი, მოუხარშავი ჟგუშონი, შაქარი, კარაქი, რძე, სახამებელი, კაკაო, გამაფხვიერებელი, კვერცხი",
+            "en": "Coconut, condensed milk, sugar, butter, milk, starch, cocoa, baking powder, egg",
+            "ru": "Кокос, сгущенное молоко, сахар, сливочное масло, молоко, крахмал, какао, разрыхлитель, яйцо"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1548848221-0c2e497ed557?q=80&w=600&auto=format&fit=crop",
+          "price": 6.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-shu-white",
+          "name": {
+            "ka": "ფრანგული შუ თეთრი კრემით",
+            "en": "French Choux with White Cream",
+            "ru": "Французское Шу с белым кремом"
+          },
+          "description": {
+            "ka": "კვერცხი, შაქარი, ფქვილი, კარაქი, რძე, სახამებელი",
+            "en": "Egg, sugar, flour, butter, milk, starch",
+            "ru": "Яйцо, сахар, мука, сливочное масло, молоко, крахмал"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1619875082464-9ae9d2b2723d?q=80&w=600&auto=format&fit=crop",
+          "price": 4.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-crepe-nutella-cherry",
+          "name": {
+            "ka": "კრეპები ნუთელათი და ალუბლით",
+            "en": "Crepes with Nutella and Cherry",
+            "ru": "Крепы с Нутеллой и вишней"
+          },
+          "description": {
+            "ka": "რძე, კვერცხი, შაქარი, ფქვილი, სოდა, ზეთი, ნუთელა, ალუბალი",
+            "en": "Milk, egg, sugar, flour, soda, oil, Nutella, cherry",
+            "ru": "Молоко, яйцо, сахар, мука, сода, масло, Нутелла, вишня"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1519676867240-f03562e64548?q=80&w=600&auto=format&fit=crop",
+          "price": 14.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-glass-fruit",
+          "name": {
+            "ka": "ჭიქის ცივი დესერტი ხილის",
+            "en": "Cold Glass Dessert Fruit",
+            "ru": "Холодный фруктовый десерт"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1488477181946-6428a029177b?q=80&w=600&auto=format&fit=crop",
+          "price": 7.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-fruit-tart",
+          "name": { "ka": "ხილის ტარტი", "en": "Fruit Tart", "ru": "Фруктовый тарт" },
+          "description": {
+            "ka": "კვერცხი, შაქარი, ფქვილი, კარაქი, გამაფხვიერებელი, რძე",
+            "en": "Egg, sugar, flour, butter, baking powder, milk",
+            "ru": "Яйцо, сахар, мука, сливочное масло, разрыхлитель, молоко"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1565096187768-4a5bb86438a2?q=80&w=600&auto=format&fit=crop",
+          "price": 6.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-strudel-apple",
+          "name": {
+            "ka": "შტრუდელი ვაშლითა და ნაყინით",
+            "en": "Apple Strudel with Ice Cream",
+            "ru": "Яблочный штрудель с мороженым"
+          },
+          "description": {
+            "ka": "ვაშლი, ნიგოზი, ფენოვანი ცომი, ნაყინი",
+            "en": "Apple, walnut, puff pastry, ice cream",
+            "ru": "Яблоко, грецкие орехи, слоёное тесто, мороженое"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1599321526683-176c5b5974c4?q=80&w=600&auto=format&fit=crop",
+          "price": 13.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-basque-cheesecake",
+          "name": { "ka": "ბასკური ჩიზქეიქი", "en": "Basque Cheesecake", "ru": "Баскский чизкейк" },
+          "description": {
+            "ka": "კვერცხი, კრემ ყველი, შოკოლადი, ნაღები",
+            "en": "Egg, cream cheese, chocolate, cream",
+            "ru": "Яйцо, сливочный сыр, шоколад, сливки"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=600&auto=format&fit=crop",
+          "price": 18.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        },
+        {
+          "id": "dessert-honey-cake",
+          "name": { "ka": "თაფლის ნამცხვარი", "en": "Honey Cake", "ru": "Медовый торт" },
+          "description": {
+            "ka": "თაფლი, კვერცხი, შაქარი, ფქვილი, სოდა, რძე, კარაქი",
+            "en": "Honey, egg, sugar, flour, soda, milk, butter",
+            "ru": "Мёд, яйцо, сахар, мука, сода, молоко, сливочное масло"
+          },
+          "photoUrl": "https://images.unsplash.com/photo-1576618148400-f54bed99fcf8?q=80&w=600&auto=format&fit=crop",
+          "price": 6.0,
+          "currency": "GEL",
+          "isAvailable": true,
+          "tags": []
+        }
+      ]
+    }
+  ]
+}

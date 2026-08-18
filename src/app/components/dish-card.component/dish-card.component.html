@@ -1,0 +1,68 @@
+<div class="dish-card" [class.sold-out]="!item.isAvailable" (click)="onCardClick($event)">
+  <div class="dish-image fallback-container">
+    <img
+      *ngIf="item.photoUrl && !imageHasError"
+      [src]="item.photoUrl | optimizeImage"
+      [alt]="displayName()"
+      loading="lazy"
+      (error)="onImageError()"
+    />
+
+    <div class="logo-placeholder" *ngIf="!item.photoUrl || imageHasError"></div>
+
+    <div class="sold-overlay" *ngIf="!item.isAvailable">
+      <span>{{ 'SoldOut' | transloco }}</span>
+    </div>
+  </div>
+
+  <div class="dish-info">
+    <div class="classic-row-wrapper">
+      <h3 class="dish-name" [@textFade]="currentLang()">
+        {{ displayName() }}
+      </h3>
+
+      <div class="leader-dots"></div>
+
+      <div class="price classic-price-display" *ngIf="uiService.viewMode() === 'classic'">
+        {{ item.price }} <span class="currency-span"> {{ item.currency }}</span>
+      </div>
+    </div>
+
+    <div class="price-add-order" [class.hidden-in-classic]="uiService.viewMode() === 'classic'">
+      <div class="price" [@textFade]="currentLang()">
+        <span *ngIf="item.variants?.length" class="from">{{ '' | transloco }} </span>
+        <span
+          >{{ item.price }} <span class="currency-span"> {{ item.currency }} </span></span
+        >
+      </div>
+
+      <div class="order-controls">
+        <ng-container *ngIf="item.isAvailable">
+          <ng-container *ngIf="!item.variants || item.variants.length === 0">
+            <button
+              *ngIf="qty === 0"
+              class="btn-add"
+              (click)="add.emit(); $event.stopPropagation()"
+            >
+              {{ 'Add' | transloco }}
+            </button>
+
+            <div *ngIf="qty > 0" class="qty-counter">
+              <button class="btn-qty minus" (click)="remove.emit(); $event.stopPropagation()">
+                −
+              </button>
+              <span class="qty-display">{{ qty }}</span>
+              <button class="btn-qty plus" (click)="add.emit(); $event.stopPropagation()">+</button>
+            </div>
+          </ng-container>
+
+          <ng-container *ngIf="item.variants && item.variants.length > 0">
+            <button class="btn-add variant-btn" (click)="add.emit(); $event.stopPropagation()">
+              {{ 'Choose' | transloco }}
+            </button>
+          </ng-container>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>
